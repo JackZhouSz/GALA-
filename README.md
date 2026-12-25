@@ -57,6 +57,7 @@ https://github.com/user-attachments/assets/8dd7568a-dfce-4542-a063-01cf7fb72bb1
 
 ## 🔥 News
 
+- **[2026-12]** Released [**3DISH V2**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v2) with cleaner scene layouts and regenerated spatial labels. The original splits are unchanged, and [V1](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v1) remains available for paper reproduction.
 - **[2026-12]** Presented **GALA** at **SIGGRAPH Asia 2026** (Kuala Lumpur) in the *CAD and Generation* session!
 - **[2026-11]** Released full training/inference code, [**GALA-0.7B**](https://huggingface.co/ChuchengXiang/GALA-0.7B) weights, and the multi-source [**3DISH Dataset**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset).
 - **[2026-07]** **GALA** was accepted to **SIGGRAPH Asia 2026**!

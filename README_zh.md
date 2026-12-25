@@ -57,6 +57,7 @@ https://github.com/user-attachments/assets/8dd7568a-dfce-4542-a063-01cf7fb72bb1
 
 ## 🔥 最新动态 (News)
 
+- **[2026-12]** [**3DISH V2**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v2) 已发布！新版减少了场景中的穿模、悬空和出界问题，重新生成了空间关系标签，并保留原有数据划分。复现论文可使用 [V1](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v1)。
 - **[2026-12]** 在吉隆坡 **SIGGRAPH Asia 2026** *CAD and Generation* 分会场完成口头报告！
 - **[2026-11]** 全面开源训练/推理代码、[**GALA-0.7B**](https://huggingface.co/ChuchengXiang/GALA-0.7B) 权重以及多源 [**3DISH 数据集**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset)。
 - **[2026-07]** **GALA** 被 **SIGGRAPH Asia 2026** 接收！
