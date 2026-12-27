@@ -1,0 +1,24 @@
+{
+  "v1": {
+    "revision": "94498c3c8be9149b01f36f495bf978389bb6e029",
+    "files": {
+      "scenes/SSR-3DFRONT_scenes.tar.gz": "0d13221f07a69b9e64fb718bc24702ab39fbc0f1ac46e2597d42216a3ce81194",
+      "scenes/spatiallm_scenes.tar.gz": "67fe18650c3c8d07606f40cfec7458e9f400711c95704e4dd0c3a626b9a209c1",
+      "scenes/handcrafted_scenes.tar.gz": "58b480d842b9123e6199b7b33e64e489d201c86df229c279a82f0022bf7a4f09",
+      "scenes/Imaginarium_scenes.tar.gz": "6a69ef016ca642ae22303e9ee5679a5e6d2ec35dbe7f6c79e7526aefd71651ac",
+      "scenes/3dish_autoregressive.tar.gz": "93353eb47c0892520b7f3fd4973eeaece16eb84726d1d1f0e399ed6f42fe4c18",
+      "processed/3dish_separate_pointcloud_331k_test.json": "9ffb8405e03ca35a8c25e8e9568442bd8c70b1ad091e02a607a509b5d348f44b"
+    }
+  },
+  "v2": {
+    "revision": "9fb0987fbd3fa689e9ebc482aa068d8fadbdbf75",
+    "files": {
+      "scenes/SSR-3DFRONT_scenes.tar.gz": "e68c66b453c427f7a3a994fa93445375b6821eb90709247bfe9cee1683135053",
+      "scenes/spatiallm_scenes.tar.gz": "5b7ad8c6cd6cbddbc3ee29833bf7173c82488a43f56c668ecabaadec08f403d0",
+      "scenes/handcrafted_scenes.tar.gz": "76a210dcfa56dd0e18c87d9d5e6f47de23223a73f80255f87015d03c59059ff7",
+      "scenes/Imaginarium_scenes.tar.gz": "477e644adc4c45d55d70b130fabd730b9400634733cfea09f202d8bcb8d1a0e9",
+      "scenes/3dish_autoregressive.tar.gz": "550999570ff1cd25d857b88f88b4f8ec62cacf86731263f4005146e36a97932a",
+      "processed/3dish_separate_pointcloud_331k_test.json": "cc0a0a4cced09ae0a7e90b7ae7a5ce863915dadf29aba873624906da865fcbbc"
+    }
+  }
+}
