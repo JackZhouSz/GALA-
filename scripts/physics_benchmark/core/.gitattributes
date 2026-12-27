@@ -1,0 +1,2 @@
+# The checker fingerprint covers the bytes of the original Python sources.
+*.py text eol=lf

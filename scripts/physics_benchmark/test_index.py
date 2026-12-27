@@ -1,14 +1,13 @@
 """Blender regression tests for exact candidate enumeration, including the evidence cap."""
 
-import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path[:0] = [str(Path(__file__).resolve().parent), os.environ["CHECKER_PARENT"]]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import component_index
-from placement_recorder.physics_config import checker_info
+from checker_runtime import FINGERPRINT
 
 
 def main():
@@ -27,7 +26,7 @@ def main():
             assert component_index.join(x, y) == np.argwhere(mask)[:2049].tolist()
     p = np.tile([0.0, 0.0, 0.0, 1.0, 1.0, 1.0], (65, 1))
     assert component_index.join(p, p) == [[i // 65, i % 65] for i in range(2049)]
-    print("19 index tests passed", checker_info()["source_sha256"])
+    print("19 index tests passed", FINGERPRINT)
 
 
 if __name__ == "__main__":

@@ -10,16 +10,11 @@ from pathlib import Path
 
 import bpy
 
-sys.path[:0] = [str(Path(__file__).resolve().parent), os.environ["CHECKER_PARENT"]]
-from placement_recorder import PLACEMENT_OT_export_merged as Operator
-from placement_recorder.physics_cache import SceneGeometryCache
-from placement_recorder.physics_config import checker_info
-from placement_recorder.physics_wall_attachment import infer_wall_mount_kind
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from checker_runtime import FINGERPRINT as EXPECTED
+from checker_runtime import Operator, SceneGeometryCache, infer_wall_mount_kind
 from templates import find
 
-EXPECTED = "6cd16f83eac9de9e26395ce8da27eeb3c4ed5b66baed90f132f2a1096b4d516e"
-if checker_info()["source_sha256"] != EXPECTED:
-    raise RuntimeError("Unexpected checker revision")
 if os.environ.get("COMPONENT_INDEX"):
     import component_index
 

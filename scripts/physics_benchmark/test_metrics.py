@@ -1,9 +1,37 @@
+import hashlib
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from summarize import aggregate, counts
+from checker_versions import BUNDLED, CORE, ORIGINAL
+from summarize import aggregate, counts, records, summarize
 
 
 class TestMetrics(unittest.TestCase):
+    def test_bundled_fingerprint(self):
+        root = CORE / "placement_recorder"
+        files = [root / "__init__.py", *sorted(root.glob("physics_*.py"))]
+        hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+        digest = hashlib.sha256(
+            json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        self.assertEqual(digest, BUNDLED)
+        self.assertNotEqual(BUNDLED, ORIGINAL)
+
+    def test_reject_mixed_runs(self):
+        src = records(Path(__file__).parent / "results/reports.jsonl.gz")
+        first, second = next(src), next(src)
+        src.close()
+        self.assertEqual(first["checker"], ORIGINAL)
+        second["checker"] = BUNDLED
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "1.json").write_text(json.dumps(first))
+            (root / "2.json").write_text(json.dumps(second))
+            with self.assertRaisesRegex(ValueError, "revision"):
+                summarize(root, root / "results")
+
     def test_floor(self):
         r = dict(
             n=2,

@@ -1,6 +1,6 @@
 # 3DISH full-scene mesh benchmark
 
-Compare the released V1 and V2 layouts with Blender and the same placement checker. This benchmark runs on the annotated scenes. No model inference, relation score, or visual waivers enter the metrics. For the published benchmark, see [results](results/summary.json) and the [paired scene counts](results/scenes.csv).
+Compare the released V1 and V2 layouts with Blender and the same placement checker. This benchmark runs on the annotated scenes. No model inference, relation score, or visual waivers enter the metrics. The [headless checker](core/placement_recorder/) is included here. No separate add-on or private repository is required. See the [published results](results/README.md) and [paired scene counts](results/scenes.csv).
 
 ## Recompute the metrics from the published decisions
 
@@ -10,55 +10,76 @@ From the repository root, run the following with Python 3.10 or newer. This step
 B=scripts/physics_benchmark
 python "$B/summarize.py" "$B/results/reports.jsonl.gz" /tmp/3dish-summary
 diff "$B/results/summary.json" /tmp/3dish-summary/summary.json
+diff "$B/results/scenes.csv" /tmp/3dish-summary/scenes.csv
 python "$B/flagged.py" "$B/results/reports.jsonl.gz" /tmp/3dish-summary/v2_flags.csv
 python "$B/test_metrics.py"
 ```
 
 Each compressed JSON line covers one source and scene ID. Each version includes the SHA-256 of the layout JSON in the public archive, mesh count, repair candidates (`hard`), evidence tasks (`review`), duplicate pairs, and runtime. Names identify instances within a version. The scene is the pairing unit because cleanup can change object counts and order. The [V2 review list](results/v2_flags.csv) places newly flagged scenes first. The rug name hint is only a label search, with no effect on scoring. The summary rejects missing scenes, duplicate IDs, inconsistent decisions, invalid meshes and mismatched checker IDs.
 
-## Run the geometry check again
+## Test the checker without datasets
 
-Use Blender 5.0.1, the geometry templates built from the original models, and placement checker 1.8.2 (2026.12.25.1). The original run used CPU-only Blender on Linux, with one thread per process. The checker source identifier is recorded in the results. Keep V1, V2 and working data in separate directories. The program reads only the four `*_scenes.tar.gz` archives from each release. It matches the unrotated `filtered_scenes` by source and scene ID. It checks each version separately, including objects without captions.
+Run from the GALA repository root with Blender 5.0.1. The tests construct meshes in a new background process and exercise support, floor intrusion, room boundaries, an unsupported stack, solid burial and an open cabinet.
 
 ```bash
+B=scripts/physics_benchmark
+BLENDER=blender  # or the path to the Blender 5.0.1 executable
+"$BLENDER" -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P "$B/test_core.py"
+```
+
+## Rebuild the scenes and rerun the benchmark
+
+Use Python 3.10+, Blender 5.0.1 and the Hugging Face CLI. The original run used CPU-only Blender on Linux. No training framework, model weights or GPU are needed. The benchmark verifies the eight pinned archive checksums, reads the unrotated `filtered_scenes` and pairs them by source and scene ID. It includes objects without captions.
+
+```bash
+B=scripts/physics_benchmark
+BLENDER=blender
+ASSETS="$PWD/data/assets"
 for tag in v1 v2; do
   hf download ChuchengXiang/GALA-Dataset --repo-type dataset --revision "$tag" \
     --include 'scenes/*_scenes.tar.gz' --local-dir "data/$tag"
 done
-python "$B/prepare.py" --v1 data/v1 --v2 data/v2 --out work
+hf download ChuchengXiang/GALA-Dataset assets/imaginarium_assets.tar.gz \
+  --repo-type dataset --revision v2 --local-dir data/v2
+mkdir -p "$ASSETS/Imaginarium"
+tar -xzf data/v2/assets/imaginarium_assets.tar.gz -C "$ASSETS/Imaginarium"
 ```
 
-Set up the [GALA assets](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) under `ASSETS/Imaginarium/imaginarium_assets/<jid>/<jid>.fbx` and `ASSETS/3D-FRONT/3D-FUTURE-model/<jid>/raw_model.obj`. Obtain the 3D-FUTURE meshes from the upstream provider under its license. The script uses the repository's Blender importer. The point-cloud files alone are insufficient. No original mesh assets are redistributed with this benchmark.
+Obtain the [3D-FUTURE meshes](https://tianchi.aliyun.com/specials/promotion/alibaba-3d-scene-dataset) under their upstream license. The GALA importer expects the following paths. Point clouds alone cannot reproduce mesh checks.
 
-The full Blender pass currently requires access to the separate [placement_recorder repository](https://github.com/xccElephant/placement_recorder). The published reports and their summary code can be used without that dependency. Pin the checker before launching Blender.
-
-```bash
-CHECKER="$PWD/checker"
-git clone https://github.com/xccElephant/placement_recorder "$CHECKER/placement_recorder"
-git -C "$CHECKER/placement_recorder" checkout --detach 9f4747bece03bca92c406499fdef0870d55fd6f0
-BLENDER=/path/to/blender
-ASSETS=/path/to/datasets
+```text
+$ASSETS/Imaginarium/imaginarium_assets/<jid>/<jid>.fbx
+$ASSETS/3D-FRONT/3D-FUTURE-model/<jid>/raw_model.obj
 ```
 
-
-For assets with millions of components we used this optional acceleration. Compile the index before the first run.
-
-```bash
-c++ -O3 -std=c++14 -fPIC -shared "$B/bounds.cc" -o "$B/bounds.so"
-CHECKER_PARENT="$CHECKER" "$BLENDER" -b --factory-startup --disable-autoexec -t 1 \
-  --python-exit-code 1 -P "$B/test_index.py"
-```
-
-This index replaces only the nested enumeration in `component_separation` at runtime. It preserves the order of component pairs, the original 0.1 micrometre bounding box guard and the 2,049th-candidate stop condition. The actual projection and material tests remain in the checker. The checker source digest identifies the underlying Python package, and the `index` flag records use of the runtime optimization. Without this index, a few scenes may exceed the per-batch time limit. The standard Linux `smallpages.c` launcher is optional. Compiling it and setting `WRAPPER` to its absolute path disables transparent huge pages for Blender children.
+First check one fixed pair per source. This imports 54 source/asset combinations and compares all eight decisions, candidate lists, evidence tasks and input hashes with the published archive. Use a fresh work directory for each smoke test.
 
 ```bash
 python "$B/compare.py" --v1 data/v1 --v2 data/v2 --assets "$ASSETS" \
-  --checker-parent "$CHECKER" --blender "$BLENDER" --work work \
-  --workers 2 --dense-workers 1
-python "$B/index_check.py" work
+  --blender "$BLENDER" --work work --smoke
 ```
 
-Start with a fresh working directory. Reuse it only to resume the same inputs, assets and checker version. Some dense scenes require tens of GB per worker. The dispatcher retries missing outputs individually. A partial run cannot generate the published summary. Raw Blender logs stay in `work/logs`. The temporary working directory can be large.
+For the full run, build the optional spatial index as in the published evaluation. Without it, a few scenes with millions of mesh components may exceed the timeout. The example uses a C++14 compiler on Linux or macOS.
+
+```bash
+c++ -O3 -std=c++14 -fPIC -shared "$B/bounds.cc" -o "$B/bounds.so"
+"$BLENDER" -b --factory-startup --disable-autoexec -t 1 \
+  --python-exit-code 1 -P "$B/test_index.py"
+python "$B/compare.py" --v1 data/v1 --v2 data/v2 --assets "$ASSETS" \
+  --blender "$BLENDER" --work work --workers 2 --dense-workers 1
+python "$B/index_check.py" work
+diff "$B/results/scenes.csv" work/results/scenes.csv
+```
+
+On some macOS installations Blender's NumPy may emit `matmul` warnings during vertex projection. In our four-pair smoke test all projections were finite and agreed with an independent dot product to within 2 × 10⁻¹⁵ m. Check the smoke-test results and investigate any mismatches before running at scale.
+
+The smoke test uses `work/smoke` separately. Only resume a full run with the same inputs, assets and checker. Dense scenes can require tens of GB per worker. Failed batches are retried individually, and incomplete runs cannot generate a full summary. Inspect `work/logs` for import errors. Small differences in mesh versions or numerical precision near thresholds can affect results. Compare the per-scene CSV. Timings and checker fingerprints can differ between runs.
+
+### Version and acceleration details
+
+The [bundled source](core/README.md) contains the physics modules from checker 1.8.2 (2026.12.25.1) and the Blender entry points used by the benchmark. It omits UI and recording code, so it has a distinct source fingerprint. The original full-run archive is unchanged. Aggregation accepts either pinned fingerprint and rejects mixed runs.
+
+The spatial index replaces only nested enumeration in `component_separation` at runtime. It preserves component-pair order, the 0.1 micrometre bounding-box guard and the 2,049th-candidate stop condition. Projection and material tests remain in the checker. Reports record acceleration in the `index` field. On Linux, compiling `smallpages.c` and setting `WRAPPER` to its absolute path optionally disables transparent huge pages for Blender children.
 
 ## What the metrics measure
 

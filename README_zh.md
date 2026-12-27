@@ -149,6 +149,8 @@ export BLENDER_BIN="$(pwd)/blender-4.5.0-linux-x64/blender"
 
 [3DISH 数据集](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) 默认下载 V2。我们对 [20,791 个场景逐一做了网格对比](scripts/physics_benchmark/results/README.md)，出现穿模、缺少支撑、穿地或出界报警的场景比例从 **60.89% 降至 1.14%**。复现论文时，请在数据集下载命令中加上 `--revision v1`。两版请使用独立的数据目录和点云缓存。
 
+[物理评测代码与复现步骤](scripts/physics_benchmark/README.md)已包含 checker 核心。使用 Blender 5.0.1 可重跑网格检查，只用 Python 也能从逐场记录复算指标。
+
 | 内容 | Hugging Face 仓库 | 放置路径 | 说明 |
 | :--- | :--- | :--- | :--- |
 | **GALA-0.7B 模型权重** | [`ChuchengXiang/GALA-0.7B`](https://huggingface.co/ChuchengXiang/GALA-0.7B) | `checkpoints/GALA-0.7B` | 论文汇报主模型权重（**Step 6240**） |

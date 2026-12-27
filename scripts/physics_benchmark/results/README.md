@@ -14,6 +14,8 @@ Each scene contributes to exactly one row in this table. Changes are in percenta
 | Evidence only | 4,683 (22.52%) | 12,585 (60.53%) | +38.01 |
 | Repair candidate, with or without additional evidence tasks | 12,638 (60.79%) | 237 (1.14%) | -59.65 |
 
+For V2, only **237 scenes** triggered one or more of the four flags. The **12,585 evidence-only scenes** triggered none. For example, a mesh with open surfaces can leave the checker unable to establish whether a contact crosses solid material. Of the evidence-only scenes, 4,511 include `open_material_interior_unverified` and 2,076 include `soft_contact_review`. These groups can overlap. The [reproduction guide](../README.md) includes the checker and a four-source smoke test.
+
 ## Physical flags
 
 Here the unit is a scene containing at least one flag. Categories overlap. The union includes the checker's repair candidates plus intrusions into the known z = 0 floor. The native checker groups floor intrusions under evidence tasks.

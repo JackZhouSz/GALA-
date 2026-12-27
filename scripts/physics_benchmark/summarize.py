@@ -9,8 +9,9 @@ import gzip
 import json
 from pathlib import Path
 
+from checker_versions import BUNDLED, ORIGINAL
+
 VERSIONS = ("v1", "v2")
-FINGERPRINT = "6cd16f83eac9de9e26395ce8da27eeb3c4ed5b66baed90f132f2a1096b4d516e"
 EXPECTED = {"SSR-3DFRONT": 8620, "Imaginarium": 137, "spatiallm": 11734, "handcrafted": 300}
 HARD = ("penetration", "missing_upward_support", "out_of_bounds")
 ALERTS = (*HARD, "reference_floor")
@@ -114,6 +115,7 @@ def summarize(src, dest, work=None):
     reasons = collections.Counter()
     timings = []
     transitions = collections.Counter()
+    fingerprint = None
     jobs = None
     if work:
         jobs = {k: (ds, sid) for k, ds, sid in json.loads((work / "jobs.json").read_bytes())}
@@ -121,7 +123,10 @@ def summarize(src, dest, work=None):
         k = record["key"]
         ds = record["source"]
         sid = record["scene"]
-        need(record["checker"] == FINGERPRINT and record["blender"] == "5.0.1", ("revision", k))
+        if fingerprint is None:
+            fingerprint = record["checker"]
+            need(fingerprint in (ORIGINAL, BUNDLED), ("unknown checker", fingerprint))
+        need(record["checker"] == fingerprint and record["blender"] == "5.0.1", ("revision", k))
         need(k not in seen and (ds, sid) not in scenes and ds in EXPECTED, ("scene", k, sid))
         seen.add(k)
         scenes.add((ds, sid))
@@ -168,7 +173,7 @@ def summarize(src, dest, work=None):
         "partition",
     )
     full = dict(
-        checker=FINGERPRINT,
+        checker=fingerprint,
         blender="5.0.1",
         profile="centimeter",
         acceptance="basic",

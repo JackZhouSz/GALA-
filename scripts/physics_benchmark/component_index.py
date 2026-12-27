@@ -5,7 +5,8 @@ import inspect
 from pathlib import Path
 
 import numpy as np
-from placement_recorder import physics_geometry as g
+
+from checker_runtime import physics_geometry as g
 
 lib = C.CDLL(str(Path(__file__).resolve().with_name("bounds.so")))
 lib.join_boxes.argtypes = [C.c_void_p, C.c_int, C.c_void_p, C.c_int, C.c_void_p]
