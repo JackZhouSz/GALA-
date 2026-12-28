@@ -2,37 +2,37 @@
 
 Paired full-scene mesh evaluation over all **20,791** unrotated base scenes across four sources, using Blender 5.0.1 and the same placement checker (`profile="centimeter"`, `acceptance="basic"`, no visual waivers).
 
-Scenes triggering at least one of the four monitored physical flags dropped from **60.89% to 1.14%** (**98.13% relative reduction**), while whole-scene direct passes rose from **16.69% to 38.33%**.
+Scenes with at least one detected physical issue dropped from **60.89% to 1.14%** (**98.13% relative reduction**), while geometry-only auto-passed scenes rose from **16.69% to 38.33%**.
 
-## Physical Flags (Scene-Level)
+## Detected Physical Issues (Scene-Level)
 
-Each row counts scenes with at least one occurrence of that flag (categories can overlap; `Any of the four` is the union of repair candidates and `z = 0` floor intrusions).
+Each row counts scenes with at least one occurrence of that issue (categories can overlap).
 
-| Flag | V1 | V2 | Change (pp) |
+| Issue | V1 | V2 | Change (pp) |
 | :--- | ---: | ---: | ---: |
 | Penetration (incl. walls) | 10,512 (50.56%) | 109 (0.52%) | -50.04 |
-| Missing upward support | 4,651 (22.37%) | 128 (0.62%) | -21.75 |
+| Floating / unsupported | 4,651 (22.37%) | 128 (0.62%) | -21.75 |
 | Below floor | 113 (0.54%) | 0 (0.00%) | -0.54 |
 | Out of bounds (incl. ceiling) | 2,107 (10.13%) | 0 (0.00%) | -10.13 |
-| **Any of the four** | **12,659 (60.89%)** | **237 (1.14%)** | **-59.75** |
+| **Any detected issue** | **12,659 (60.89%)** | **237 (1.14%)** | **-59.75** |
 
-In V2, the remaining 237 flagged scenes contain 121 penetration pairs (all involving rug-like assets) and 134 missing-support signals ([v2_flags.csv](v2_flags.csv)).
+In V2, the remaining 237 scenes contain 121 penetration pairs (all involving rug-like assets) and 134 unsupported-object cases ([v2_flags.csv](v2_flags.csv)).
 
-## Whole-Scene Checker Decisions
+## Whole-Scene Checker Outcomes
 
 Each scene falls into one mutually exclusive category:
 
-| Decision | V1 | V2 | Change (pp) |
+| Outcome | V1 | V2 | Change (pp) |
 | :--- | ---: | ---: | ---: |
-| Direct pass | 3,470 (16.69%) | 7,969 (38.33%) | +21.64 |
-| Evidence only | 4,683 (22.52%) | 12,585 (60.53%) | +38.01 |
-| Repair candidate | 12,638 (60.79%) | 237 (1.14%) | -59.65 |
+| Auto-passed (geometry only) | 3,470 (16.69%) | 7,969 (38.33%) | +21.64 |
+| Needs visual check | 4,683 (22.52%) | 12,585 (60.53%) | +38.01 |
+| Needs repair | 12,638 (60.79%) | 237 (1.14%) | -59.65 |
 
-*Note:* **Evidence only** scenes have no monitored physical flag, but include geometry that automated checks cannot certify without extra review (e.g., open-surface meshes or soft/flexible contacts).
+*Note:* **Needs visual check** scenes have no repair-level issue, but include geometry that pure geometry checks leave for visual review (e.g., <1 cm shallow contacts, open-surface meshes, or soft items such as rugs and bedding). In V1, 21 scenes with only a floor intrusion are counted under `Below floor` above and `Needs visual check` here; in V2, all 12,585 scenes have none of the four physical issues.
 
 ## Breakdown by Source
 
-| Source | Scenes | Any Flag (V1) | Any Flag (V2) | Direct Pass (V1) | Direct Pass (V2) |
+| Source | Scenes | With Issue (V1) | With Issue (V2) | Auto-Passed (V1) | Auto-Passed (V2) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | SSR-3DFRONT | 8,620 | 4,717 (54.72%) | 0 (0.00%) | 2,224 (25.80%) | 4,799 (55.67%) |
 | Imaginarium | 137 | 118 (86.13%) | 18 (13.14%) | 0 (0.00%) | 3 (2.19%) |

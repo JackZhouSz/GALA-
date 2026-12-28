@@ -147,7 +147,7 @@ export BLENDER_BIN="$(pwd)/blender-4.5.0-linux-x64/blender"
 
 ## Checkpoints & Datasets
 
-The default [3DISH download](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) is V2. In a [paired mesh evaluation of 20,791 scenes](scripts/physics_benchmark/results/README.md), the share flagged for penetration, missing support, floor intrusion or boundary violations fell from **60.89% to 1.14%**. For the paper experiments, add `--revision v1` to the dataset download. Use separate data directories and point-cloud caches for each version.
+The default [3DISH download](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) is V2. In a [paired mesh evaluation of 20,791 scenes](scripts/physics_benchmark/results/README.md), the share of scenes with detected penetration, floating, floor intrusion, or boundary issues fell from **60.89% to 1.14%**. For the paper experiments, add `--revision v1` to the dataset download. Use separate data directories and point-cloud caches for each version.
 
 [Run the bundled physics checker](scripts/physics_benchmark/README.md) with Blender 5.0.1, or recompute the published metrics with Python alone.
 

@@ -70,7 +70,7 @@ diff "$B/results/scenes.csv" work/results/scenes.csv
 Each scene is reconstructed with a flat floor at `z = 0`, 10 cm outward boundary walls, and full asset meshes, then evaluated with `check_physics_report(profile="centimeter", acceptance="basic")`:
 
 - **Tolerances**: 1 cm for contact, penetration, floor intrusion, and gravity support (upward normal `z >= 0.5`); 2 cm for room boundary and ceiling height.
-- **Direct pass**: Whole scene accepted with no repair candidates or pending evidence.
-- **Evidence only**: No repair candidate, with at least one geometry review item (e.g., open-surface mesh or soft contact).
-- **Repair candidate**: At least one penetration (incl. walls), missing upward support, or out-of-bounds object.
-- **Four physical flags**: Union of repair candidates and `z = 0` floor intrusions exceeding 1 cm.
+- **Auto-passed (geometry only)**: Whole scene accepted automatically with no detected issue or visual review item.
+- **Needs visual check**: No repair-level issue, but contains geometry left for visual review (e.g., <1 cm shallow contact, open-surface mesh, or soft contact).
+- **Needs repair**: At least one penetration (incl. walls), floating/unsupported object, or out-of-bounds object.
+- **Any detected issue**: Union of `Needs repair` and `z = 0` floor intrusions exceeding 1 cm.
