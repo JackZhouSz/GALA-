@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3DISH V2 Explorer</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f5;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-subtle: #8c857d;
+      --line: #e7e2d9;
+      --line-strong: #d6cfc3;
+      --accent: #1d6f72;
+      --accent-soft: #e6f2f2;
+      --c-imag: #c25938;
+      --c-hand: #1d6f72;
+      --c-spat: #366596;
+      --c-ssr: #b58428;
+      --ok: #257a4f;
+      --ok-bg: #e9f6ef;
+      --warn: #9a5b13;
+      --warn-bg: #fcf3e3;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", "Segoe UI", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav a:hover { background: rgba(28, 25, 23, 0.05); color: var(--ink); }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 24px; }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 750;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 860px;
+      font-size: 15px;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .kpi-sub strong { color: var(--ok); font-weight: 600; }
+
+    /* Physics definition callout */
+    .def-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .def-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .def-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .def-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .def-stat {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .def-box p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .def-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f2efe8;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .def-note strong { color: var(--ink); }
+
+    /* Section Header */
+    section {
+      margin-top: 40px;
+      scroll-margin-top: 72px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .sec-head .sec-desc {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+    .card-sub {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Source pills & table */
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+    }
+    th:first-child, td:first-child { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    .src-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    /* Bar rows */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 158px 1fr 114px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .bar-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-soft);
+      border: 1px solid #eeeae1;
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    .bar-val {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .bar-val strong { color: var(--ink); font-weight: 650; }
+
+    /* Histogram SVG */
+    .chart-wrap { width: 100%; overflow-x: auto; }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* High Quality Interactive Explorer */
+    .hq-layout {
+      display: grid;
+      grid-template-columns: 368px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .preset-grid, .radio-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .preset-btn, .radio-chip {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .preset-btn:hover, .radio-chip:hover { background: var(--accent-soft); color: var(--accent); }
+    .preset-btn.active, .radio-chip.active { background: var(--accent); color: white; }
+    .hq-layout h3 { font-size: 14px; margin-bottom: 8px; }
+    #hq-ctrl-sub { margin: 9px 0 20px; line-height: 1.5; }
+    #hq-options { border-top: 1px solid var(--line); margin-top: 18px; }
+    #hq-options summary { padding: 14px 0 0; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+    #hq-options[open] summary { padding-bottom: 14px; }
+    .hq-layout .bar-row { grid-template-columns: minmax(85px, 1.25fr) minmax(12px, 1fr) auto; gap: 8px; }
+    .hq-layout .bar-label { font-size: 12px; }
+    .ctrl { margin-bottom: 14px; }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+    .ctrl-head label { font-weight: 600; color: var(--ink); }
+    .ctrl-val {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .check-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-pill input { accent-color: var(--accent); margin: 0; }
+
+    .hq-hero-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hq-big {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+    }
+    .hq-share {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-left: 10px;
+      font-weight: 500;
+    }
+    .hq-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hq-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .hq-badge strong { color: var(--ink); }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .sub-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .scene-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .scene-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.09);
+    }
+    .scene-thumb {
+      position: relative;
+      aspect-ratio: 960 / 680;
+      background: #efece5;
+      overflow: hidden;
+    }
+    .scene-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .src-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .status-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-size: 10.5px;
+      font-weight: 650;
+      padding: 2px 7px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+    .status-ok { background: rgba(233, 246, 239, 0.94); color: var(--ok); }
+    .status-rev { background: rgba(252, 243, 227, 0.94); color: var(--warn); }
+
+    .scene-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .scene-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .scene-cat {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .scene-area {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+    .scene-id {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scene-stats {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .chip {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+    }
+    .chip strong { color: var(--ink); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.68);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+    .modal-img-wrap { background: #efece5; position: relative; }
+    .modal-img-wrap img {
+      width: 100%;
+      display: block;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(28, 25, 23, 0.72);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-body { padding: 20px 24px 24px; }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 19px; }
+    .modal-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .modal-item-tag {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .hq-layout, .mini-grid, .def-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 118px 1fr 98px; }
+    }
+    .def-stat, td.num { white-space: nowrap; }
+    .def-note a { color: var(--accent); font-weight: 600; }
+    .card, .scene-card, .mini-grid > div { min-width: 0; }
+    .def-head { flex-wrap: wrap; }
+    .kpi-sub, .scene-id { color: var(--ink-muted); }
+    .def-box:first-child { background: #f0f7f4; border-color: #cbe4d8; }
+    .def-box:first-child .def-stat { background: #d9f0e3; color: #155b40; }
+    .def-box:last-child .def-stat { background: #e1edf7; color: #1c506e; }
+    @media(max-width: 620px) {
+      .container { padding: 20px 14px; }
+      .card { padding: 16px 14px; }
+      .bar-row { grid-template-columns: 108px minmax(2px,1fr) 104px !important; gap: 5px; }
+      .topbar { position: static; }
+      .brand { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span id="txt-brand">3DISH V2 数据集全景</span>
+      <span class="brand-tag" id="txt-brand-tag">GALA · 20,791 场景</span>
+    </div>
+    <div class="top-right">
+      <nav class="nav">
+        <a href="#overview" id="nav-overview">规模概览</a>
+        <a href="#distributions" id="nav-dist">类型与物体分布</a>
+        <a href="#quality" id="nav-quality">场景筛选</a>
+        <a href="#gallery" id="nav-gallery">渲染图预览</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <h1 id="txt-hero-title">3DISH V2 场景规模、分布与高质量子集分析</h1>
+    <p id="txt-hero-desc"></p>
+  </div>
+
+  <!-- Section 1: Overview -->
+  <section id="overview" style="margin-top:0;">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label" id="kpi1-label"></div>
+        <div class="kpi-value num">20,791</div>
+        <div class="kpi-sub" id="kpi1-sub"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpi2-label"></div>
+        <div class="kpi-value num">284,900</div>
+        <div class="kpi-sub" id="kpi2-sub"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpi3-label"></div>
+        <div class="kpi-value num">20,791</div>
+        <div class="kpi-sub" id="kpi3-sub"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpi4-label"></div>
+        <div class="kpi-value num">6,415</div>
+        <div class="kpi-sub" id="kpi4-sub"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="tbl-title"></h3>
+      <p class="card-sub" id="tbl-sub"></p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead id="source-table-head"></thead>
+          <tbody id="source-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="def-grid">
+        <div class="def-box">
+          <div class="def-head">
+            <span class="def-title"><span class="dot" style="background:var(--ok)"></span><span id="def1-title"></span></span>
+            <span class="def-stat status-rev num">20,791 · 100%</span>
+          </div>
+          <p id="def1-desc"></p>
+        </div>
+        <div class="def-box">
+          <div class="def-head">
+            <span class="def-title"><span class="dot" style="background:var(--c-spat)"></span><span id="def2-title"></span></span>
+            <span class="def-stat status-ok num">7,969 · 38.33%</span>
+          </div>
+          <p id="def2-desc"></p>
+        </div>
+      </div>
+      <div class="def-note" id="def-diff"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Distributions -->
+  <section id="distributions">
+    <div class="sec-head">
+      <div>
+        <h2 id="dist-title"></h2>
+        <p class="sec-desc" id="dist-desc"></p>
+      </div>
+      <div class="pill-group" id="dist-source-pills"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 id="cat-title"></h3>
+        <p class="card-sub" id="cat-chart-sub"></p>
+        <div class="bar-list" id="category-bars"></div>
+        <div class="legend" id="cat-legend"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="hist-title"></h3>
+        <p class="card-sub" id="hist-chart-sub"></p>
+        <div class="chart-wrap" id="obj-hist-wrap"></div>
+        <div id="obj-percentiles" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-muted);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: High Quality Scene Explorer -->
+  <section id="quality">
+    <div class="sec-head">
+      <div>
+        <h2 id="hq-sec-title"></h2>
+        <p class="sec-desc" id="hq-sec-desc"></p>
+      </div>
+    </div>
+
+    <div class="hq-layout">
+      <div class="card">
+        <h3 id="hq-ctrl-title"></h3>
+        <div class="preset-grid" id="preset-grid" role="group" aria-labelledby="hq-ctrl-title"></div>
+        <p class="card-sub" id="hq-ctrl-sub"></p>
+
+        <div class="ctrl">
+          <h3 id="lbl-phys"></h3>
+          <div class="radio-row" id="phys-mode-row" role="group" aria-labelledby="lbl-phys"></div>
+        </div>
+
+        <details id="hq-options">
+          <summary id="advanced-title"></summary>
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="sl-obj" id="lbl-obj"></label>
+              <span class="ctrl-val" id="val-obj"></span>
+            </div>
+            <input type="range" id="sl-obj" min="4" max="50" step="1" value="15" />
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="sl-uniq" id="lbl-uniq"></label>
+              <span class="ctrl-val" id="val-uniq"></span>
+            </div>
+            <input type="range" id="sl-uniq" min="1" max="45" step="1" value="12" />
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="sl-small" id="lbl-small"></label>
+              <span class="ctrl-val" id="val-small"></span>
+            </div>
+            <input type="range" id="sl-small" min="0" max="20" step="1" value="3" />
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="sl-area" id="lbl-area"></label>
+              <span class="ctrl-val" id="val-area"></span>
+            </div>
+            <input type="range" id="sl-area" min="0" max="40" step="2" value="0" />
+          </div>
+
+          <div class="ctrl" style="margin-bottom:0;">
+            <div class="ctrl-head"><label id="lbl-sources"></label></div>
+            <div class="check-row" id="hq-source-checks"></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="hq-hero-box">
+          <div>
+            <div id="hq-result-label" style="font-size:12.5px;color:var(--ink-muted);margin-bottom:4px;"></div>
+            <div>
+              <span class="hq-big num" id="hq-count">—</span>
+              <span class="hq-share num" id="hq-pct">—</span>
+            </div>
+          </div>
+          <div class="hq-badges" id="hq-summary-badges"></div>
+        </div>
+
+        <div class="mini-grid">
+          <div>
+            <div class="sub-title" id="hq-src-title"></div>
+            <div class="bar-list" id="hq-by-source"></div>
+          </div>
+          <div>
+            <div class="sub-title" id="hq-cat-title"></div>
+            <div class="bar-list" id="hq-by-cat"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Render Preview Gallery -->
+  <section id="gallery">
+    <div class="sec-head">
+      <div>
+        <h2 id="gal-title"></h2>
+        <p class="sec-desc" id="gal-desc"></p>
+      </div>
+      <div class="pill-group" id="gallery-source-pills"></div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <footer>
+    <span id="foot-left"></span>
+    <span id="foot-right"></span>
+  </footer>
+</main>
+
+<!-- Lightbox Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-img-wrap">
+      <img id="modal-img" src="" alt="" />
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title"></h3>
+          <div class="scene-id" id="modal-id" style="margin-top:4px;"></div>
+        </div>
+        <div id="modal-status"></div>
+      </div>
+      <div class="scene-stats" id="modal-stats"></div>
+      <div id="modal-items-label" style="margin-top:14px;font-size:12.5px;font-weight:650;color:var(--ink-muted);"></div>
+      <div class="modal-items" id="modal-items"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SRC_META = {
+  'Imaginarium': { color: '#c25938' },
+  'handcrafted': { color: '#1d6f72' },
+  'spatiallm':   { color: '#366596' },
+  'SSR-3DFRONT': { color: '#b58428' }
+};
+
+const I18N = {
+  zh: {
+    docTitle: '3DISH V2 数据集全景分析',
+    brand: '3DISH V2 数据集全景',
+    brandTag: 'GALA · 20,791 场景',
+    navOverview: '规模概览',
+    navDist: '类型与物体分布',
+    navQuality: '场景筛选',
+    navGallery: '渲染图预览',
+    heroTitle: '3DISH V2 场景规模、分布与高质量子集分析',
+    heroDesc: '3DISH V2 收录 20,791 个独立场景和 284,900 件物体。查看四个来源的分布，按物理验收结果与物体数量筛选场景。',
+    kpi1Label: '独立场景总数（四大来源）',
+    kpi1Sub: 'SSR-3DFRONT · spatiallm · handcrafted · Imaginarium',
+    kpi2Label: '物体实例总数',
+    kpi2Sub: '场均 <span class="num">13.7</span> 件 · 中位 <span class="num">11</span> 件 · 最高 <span class="num">197</span> 件',
+    kpi3Label: '联合验收通过',
+    kpi3Sub: '<strong>100%</strong> · 7,969 场直过，12,822 场复核通过',
+    kpi4Label: '推荐场景候选',
+    kpi4Sub: '联合通过 · ≥15 件物体、≥12 种资产、≥3 件小物体',
+    tblTitle: '四大来源数据集对比',
+    tblSub: '同一场景只统计一次。纯几何直过的场景已计入联合验收。',
+    th: ["来源","场景数","占比","物体中位 / 均值","物体范围","资产中位","纯几何直过","几何报警","联合通过"],
+    totalRow: '总计（3DISH V2）',
+    def1Title: '联合验收通过',
+    def1Desc: '纯几何直过 7,969 场，另有 12,822 场经补充几何检查或视觉复核通过。两者相加，全部 20,791 场符合本次摆放标准。',
+    def2Title: '纯几何直过',
+    def2Desc: '整场未触发穿模、悬空、穿地或出界报警，也没有待核对的接触、支撑或边界。另有 12,587 场需要补充证据，235 场触发了报警。',
+    defDiff: '<strong>235 场报警如何处理？</strong> 108 场涉及可接受的地毯接触。另 127 场经网格检查确认物体下方有支撑，或灯具贴顶安装。',
+    distTitle: '场景类型分布 & 物体数量分布',
+    distDesc: '按来源切换，实时查看规范化房间类型与物体数量分箱结构（原始 58 种房间标签归并至 9 大类）。',
+    allSources: '全部来源',
+    catTitle: '房间类型分布',
+    catSub: (src, n) => `${src} · 共 ${fmt(n)} 个场景`,
+    histTitle: '单场景物体数量分布',
+    histSub: (src) => `${src} · 单场景物体数量分箱（单位：场）`,
+    unitObj: '件',
+    unitType: '种',
+    percentiles: (p25, med, avg, p75, p90, max) => `
+      <span>P25：<strong>${p25} 件</strong></span>
+      <span>中位数：<strong>${med} 件</strong></span>
+      <span>均值：<strong>${avg} 件</strong></span>
+      <span>P75：<strong>${p75} 件</strong></span>
+      <span>P90：<strong>${p90} 件</strong></span>
+      <span>最大：<strong>${max} 件</strong></span>`,
+    cats: {
+      'Bedroom': '卧室 Bedroom',
+      'Living Room': '客厅 Living Room',
+      'Living & Dining': '客餐厅 Living & Dining',
+      'Other (Unlabeled)': '未标注 Other',
+      'Study / Office': '书房/办公 Study & Office',
+      'Dining Room': '餐厅 Dining Room',
+      'Bathroom': '卫生间 Bathroom',
+      'Kitchen': '厨房 Kitchen',
+      'Specialty / Commercial': '商业/特色 Specialty'
+    },
+    hqSecTitle: '场景筛选',
+    hqSecDesc: '推荐场景按物体数量、资产种类和小件数筛选。',
+    hqCtrlTitle: '场景范围',
+    advanced: '自定义筛选',
+    presets: { all: '全部场景', recommended: '推荐场景' },
+    labels: { combined: '联合验收通过', direct: '纯几何直过' },
+    lblPhys: '验收方式',
+    criteria: state => state.minObj === 4 && state.minUniq === 1 && !state.minSmall && !state.minArea
+      ? '不限物体数量和房间面积'
+      : ['物体 ≥ ' + state.minObj, '资产 ≥ ' + state.minUniq, '小件 ≥ ' + state.minSmall, ...(state.minArea ? ['面积 ≥ ' + state.minArea + ' m²'] : [])].join(' · '),
+    lblObj: '最少物体数量',
+    lblUniq: '最少不同资产数',
+    lblSmall: '最少小件数（最长边 < 0.5 米）',
+    lblArea: '最小房间面积',
+    lblSources: '包含的数据来源',
+    hqResultLabel: '符合当前条件的场景',
+    hqPct: p => `占全量 ${p}`,
+    hqBadges: (o, u, a) => `
+      <span class="hq-badge">均值物体 <strong class="num">${o}</strong> 件</span>
+      <span class="hq-badge">均值资产 <strong class="num">${u}</strong> 种</span>
+      <span class="hq-badge">均值面积 <strong class="num">${a}</strong> m²</span>`,
+    hqSrcTitle: '入选场景 / 来源总数',
+    hqCatTitle: '按房间类型构成（Top 6）',
+    emptyMatch: '当前条件下无匹配场景',
+    galTitle: '场景渲染预览',
+    galDesc: '每个来源各展示 4 个场景。点击预览图查看该场景的验收方式和物体信息。',
+    galAll: '全部 16 场',
+    badgeDirect: '纯几何直过',
+    badgeNoIssue: '复核通过',
+    modalDirect: '纯几何直过 · 已计入联合验收',
+    modalNoIssue: '经补充几何检查或视觉复核通过',
+    chipObj: n => `<strong class="num">${n}</strong> 物体`,
+    chipUniq: n => `<strong class="num">${n}</strong> 资产`,
+    chipSmall: n => `<strong class="num">${n}</strong> 小件`,
+    chipWithin: n => `收纳 <strong class="num">${n}</strong>`,
+    modalId: (id, raw) => `scene_id: ${id} · 原始标签: ${raw}`,
+    modalStats: g => `
+      <span class="chip">物体总数 <strong class="num">${g.n_obj}</strong> 件</span>
+      <span class="chip">独立资产 <strong class="num">${g.n_unique_jid}</strong> 种</span>
+      <span class="chip">小件细节 <strong class="num">${g.n_small}</strong> 件</span>
+      <span class="chip">房间面积 <strong class="num">${g.area}</strong> m²</span>
+      <span class="chip">Within 收纳关系 <strong class="num">${g.n_within}</strong> 处</span>`,
+    modalItemsLabel: '场景代表物体',
+    footLeft: '数据来源：GALA / 3DISH V2 正式版（20,791 独立场景）· 网格物理评测基于 Blender 5.0.1 + placement_recorder 1.8.2',
+    footRight: '预览图使用 3D-FUTURE 和 Imaginarium 的真实资产渲染。',
+  },
+  en: {
+    docTitle: '3DISH V2 Dataset Overview & Quality Explorer',
+    brand: '3DISH V2 Dataset Explorer',
+    brandTag: 'GALA · 20,791 Scenes',
+    navOverview: 'Overview',
+    navDist: 'Distributions',
+    navQuality: 'Scene filters',
+    navGallery: 'Render Gallery',
+    heroTitle: '3DISH V2 Scene Scale, Distributions & High-Quality Subsets',
+    heroDesc: 'Explore 20,791 scenes and 284,900 objects from four sources. Filter by placement checks, object count and asset variety.',
+    kpi1Label: 'Unique Scenes (4 Sources)',
+    kpi1Sub: 'SSR-3DFRONT · spatiallm · handcrafted · Imaginarium',
+    kpi2Label: 'Total Object Instances',
+    kpi2Sub: 'Mean <span class="num">13.7</span> · Median <span class="num">11</span> · Max <span class="num">197</span> / scene',
+    kpi3Label: 'Passed combined review',
+    kpi3Sub: '<strong>100%</strong> · 7,969 automatic + 12,822 reviewed',
+    kpi4Label: 'Recommended subset',
+    kpi4Sub: 'Combined pass · ≥15 objects, ≥12 assets, ≥3 small items',
+    tblTitle: 'Comparison Across the Four Data Sources',
+    tblSub: 'Each scene counts once. Combined acceptance includes automatic passes.',
+    th: ["Source","Scenes","Share","Objects (median / mean)","Range","Median assets","Geometry pass","Alerts","Combined pass"],
+    totalRow: 'Total (3DISH V2)',
+    def1Title: 'Combined acceptance',
+    def1Desc: '7,969 scenes passed automatically. Another 12,822 passed additional mesh checks or visual review. All 20,791 met the placement criteria.',
+    def2Title: 'Geometry alone',
+    def2Desc: 'The checker found no penetration, missing support, floor intrusion or boundary violation and requested no further checks. Another 12,587 scenes needed more evidence and 235 triggered alerts.',
+    defDiff: '<strong>What happened to the 235 alerts?</strong> 108 scenes involved acceptable rug contacts. In the other 127, mesh checks found support from below or a ceiling fixture.',
+    distTitle: 'Room Type & Object Count Distributions',
+    distDesc: 'Switch sources to inspect normalized room categories (58 raw labels grouped into 9 classes) and per-scene object counts.',
+    allSources: 'All Sources',
+    catTitle: 'Room Type Distribution',
+    catSub: (src, n) => `${src} · ${fmt(n)} scenes`,
+    histTitle: 'Objects per Scene Distribution',
+    histSub: (src) => `${src} · Binned by scene count`,
+    unitObj: 'objs',
+    unitType: 'assets',
+    percentiles: (p25, med, avg, p75, p90, max) => `
+      <span>P25: <strong>${p25}</strong></span>
+      <span>Median: <strong>${med}</strong></span>
+      <span>Mean: <strong>${avg}</strong></span>
+      <span>P75: <strong>${p75}</strong></span>
+      <span>P90: <strong>${p90}</strong></span>
+      <span>Max: <strong>${max}</strong></span>`,
+    cats: {
+      'Bedroom': 'Bedroom',
+      'Living Room': 'Living Room',
+      'Living & Dining': 'Living & Dining',
+      'Other (Unlabeled)': 'Other (Unlabeled)',
+      'Study / Office': 'Study / Office',
+      'Dining Room': 'Dining Room',
+      'Bathroom': 'Bathroom',
+      'Kitchen': 'Kitchen',
+      'Specialty / Commercial': 'Specialty / Commercial'
+    },
+    hqSecTitle: 'Explore scenes',
+    hqSecDesc: 'Recommended scenes are selected by object count, asset variety and small details.',
+    hqCtrlTitle: 'Scene selection',
+    advanced: 'Custom filters',
+    presets: { all: 'All scenes', recommended: 'Recommended' },
+    labels: { combined: 'Combined pass', direct: 'Geometry pass' },
+    lblPhys: 'Acceptance',
+    criteria: state => state.minObj === 4 && state.minUniq === 1 && !state.minSmall && !state.minArea
+      ? 'Any object count and floor area'
+      : ['≥' + state.minObj + ' objects', '≥' + state.minUniq + ' assets', '≥' + state.minSmall + ' small items', ...(state.minArea ? ['≥' + state.minArea + ' m²'] : [])].join(' · '),
+    lblObj: 'Minimum Object Count',
+    lblUniq: 'Minimum Unique Assets (JID)',
+    lblSmall: 'Minimum Small Items (max dim < 0.5m)',
+    lblArea: 'Minimum Floor Area',
+    lblSources: 'Included Sources',
+    hqResultLabel: 'Matching scenes',
+    hqPct: p => `${p} of dataset`,
+    hqBadges: (o, u, a) => `
+      <span class="hq-badge">Mean objs <strong class="num">${o}</strong></span>
+      <span class="hq-badge">Mean assets <strong class="num">${u}</strong></span>
+      <span class="hq-badge">Mean area <strong class="num">${a}</strong> m²</span>`,
+    hqSrcTitle: 'Selected / source total',
+    hqCatTitle: 'Breakdown by Room Type (Top 6)',
+    emptyMatch: 'No scenes match the current criteria',
+    galTitle: 'Scene gallery',
+    galDesc: 'Four Blender renders per source. Select a scene to see how it passed and inspect its objects.',
+    galAll: 'All 16 Scenes',
+    badgeDirect: 'Geometry pass',
+    badgeNoIssue: 'Passed after review',
+    modalDirect: 'Automatic geometry pass · included in combined acceptance',
+    modalNoIssue: 'Passed additional mesh checks or visual review',
+    chipObj: n => `<strong class="num">${n}</strong> objs`,
+    chipUniq: n => `<strong class="num">${n}</strong> assets`,
+    chipSmall: n => `<strong class="num">${n}</strong> small`,
+    chipWithin: n => `<strong class="num">${n}</strong> within`,
+    modalId: (id, raw) => `scene_id: ${id} · raw type: ${raw}`,
+    modalStats: g => `
+      <span class="chip">Objects <strong class="num">${g.n_obj}</strong></span>
+      <span class="chip">Unique assets <strong class="num">${g.n_unique_jid}</strong></span>
+      <span class="chip">Small items <strong class="num">${g.n_small}</strong></span>
+      <span class="chip">Floor area <strong class="num">${g.area}</strong> m²</span>
+      <span class="chip">Within relations <strong class="num">${g.n_within}</strong></span>`,
+    modalItemsLabel: 'Representative Objects',
+    footLeft: 'Source: GALA / 3DISH V2 (20,791 unique scenes) · Mesh evaluation via Blender 5.0.1 + placement_recorder 1.8.2',
+    footRight: 'Previews use 3D-FUTURE and Imaginarium assets.',
+  }
+};
+
+const BINS = [
+  { label: '4–6',   min: 4,  max: 6 },
+  { label: '7–9',   min: 7,  max: 9 },
+  { label: '10–12', min: 10, max: 12 },
+  { label: '13–15', min: 13, max: 15 },
+  { label: '16–20', min: 16, max: 20 },
+  { label: '21–25', min: 21, max: 25 },
+  { label: '26–35', min: 26, max: 35 },
+  { label: '36–50', min: 36, max: 50 },
+  { label: '51+',   min: 51, max: 9999 }
+];
+
+const PRESETS = {
+  all: { minObj: 4, minUniq: 1, minSmall: 0, minArea: 0 },
+  recommended: { minObj: 15, minUniq: 12, minSmall: 3, minArea: 0 }
+};
+
+const fmt = n => n.toLocaleString('en-US');
+const pct = (a, b) => !b ? '0%' : a === b ? '100%' : (a / b * 100).toFixed(2) + '%';
+
+let DATA = null;
+let LANG = (new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'zh';
+let distSource = 'ALL';
+let gallerySource = 'ALL';
+let currentModalItem = null;
+const hqState = {
+  phys: 'combined',
+  ...PRESETS.recommended,
+  sources: new Set([0, 1, 2, 3])
+};
+
+const t = () => I18N[LANG];
+
+async function init() {
+  const res = await fetch('data.json?revision=v2');
+  DATA = await res.json();
+  if (DATA.meta.revision !== 'v2' || DATA.rows.length !== 20791) throw Error('Unexpected dataset revision');
+  initLanguageSwitch();
+  initStaticListeners();
+  applyLanguage();
+}
+
+function initLanguageSwitch() {
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (LANG === btn.dataset.lang) return;
+      LANG = btn.dataset.lang;
+      const url = new URL(location.href);
+      url.searchParams.set('lang', LANG);
+      history.replaceState(null, '', url);
+      applyLanguage();
+    });
+  });
+}
+
+function applyLanguage() {
+  const L = t();
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+  document.title = L.docTitle;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
+
+  document.getElementById('txt-brand').textContent = L.brand;
+  document.getElementById('txt-brand-tag').textContent = L.brandTag;
+  document.getElementById('nav-overview').textContent = L.navOverview;
+  document.getElementById('nav-dist').textContent = L.navDist;
+  document.getElementById('nav-quality').textContent = L.navQuality;
+  document.getElementById('nav-gallery').textContent = L.navGallery;
+  document.getElementById('txt-hero-title').textContent = L.heroTitle;
+  document.getElementById('txt-hero-desc').innerHTML = L.heroDesc;
+
+  document.getElementById('kpi1-label').textContent = L.kpi1Label;
+  document.getElementById('kpi1-sub').innerHTML = L.kpi1Sub;
+  document.getElementById('kpi2-label').textContent = L.kpi2Label;
+  document.getElementById('kpi2-sub').innerHTML = L.kpi2Sub;
+  document.getElementById('kpi3-label').textContent = L.kpi3Label;
+  document.getElementById('kpi3-sub').innerHTML = L.kpi3Sub;
+  document.getElementById('kpi4-label').textContent = L.kpi4Label;
+  document.getElementById('kpi4-sub').innerHTML = L.kpi4Sub;
+
+  document.getElementById('tbl-title').textContent = L.tblTitle;
+  document.getElementById('tbl-sub').textContent = L.tblSub;
+  document.getElementById('def1-title').textContent = L.def1Title;
+  document.getElementById('def1-desc').textContent = L.def1Desc;
+  document.getElementById('def2-title').textContent = L.def2Title;
+  document.getElementById('def2-desc').textContent = L.def2Desc;
+  document.getElementById('def-diff').innerHTML = L.defDiff +
+    ' <a href="https://github.com/xccElephant/GALA/blob/main/scripts/physics_benchmark/results/' +
+    (LANG === 'zh' ? 'README_zh.md" target="_blank" rel="noopener">查看评测报告' : 'README.md" target="_blank" rel="noopener">View the report') + '</a>';
+
+  document.getElementById('dist-title').textContent = L.distTitle;
+  document.getElementById('dist-desc').textContent = L.distDesc;
+  document.getElementById('cat-title').textContent = L.catTitle;
+  document.getElementById('hist-title').textContent = L.histTitle;
+
+  document.getElementById('hq-sec-title').textContent = L.hqSecTitle;
+  document.getElementById('hq-sec-desc').innerHTML = L.hqSecDesc;
+  document.getElementById('hq-ctrl-title').textContent = L.hqCtrlTitle;
+  document.getElementById('advanced-title').textContent = L.advanced;
+  document.getElementById('lbl-phys').textContent = L.lblPhys;
+  document.getElementById('lbl-obj').textContent = L.lblObj;
+  document.getElementById('lbl-uniq').textContent = L.lblUniq;
+  document.getElementById('lbl-small').textContent = L.lblSmall;
+  document.getElementById('lbl-area').textContent = L.lblArea;
+  document.getElementById('lbl-sources').textContent = L.lblSources;
+  document.getElementById('hq-result-label').textContent = L.hqResultLabel;
+  document.getElementById('hq-src-title').textContent = L.hqSrcTitle;
+  document.getElementById('hq-cat-title').textContent = L.hqCatTitle;
+
+  document.getElementById('gal-title').textContent = L.galTitle;
+  document.getElementById('gal-desc').textContent = L.galDesc;
+  document.getElementById('modal-items-label').textContent = L.modalItemsLabel;
+  document.getElementById('foot-left').textContent = L.footLeft;
+  document.getElementById('foot-right').textContent = L.footRight;
+
+  renderSourceTable();
+  renderDistControls();
+  renderDistributions();
+  renderHQControlLabels();
+  renderHQ();
+  renderGalleryControls();
+  renderGallery();
+  if (currentModalItem && document.getElementById('modal').classList.contains('open')) {
+    openModal(currentModalItem);
+  }
+}
+
+function renderSourceTable() {
+  const L = t();
+  document.getElementById('source-table-head').innerHTML =
+    `<tr>${L.th.map(h => `<th>${h}</th>`).join('')}</tr>`;
+
+  const tbody = document.getElementById('source-table-body');
+  const order = ['spatiallm', 'SSR-3DFRONT', 'handcrafted', 'Imaginarium'];
+  const total = DATA.rows.length;
+  let html = '';
+
+  order.forEach(srcName => {
+    const si = DATA.sources.indexOf(srcName);
+    const sub = DATA.rows.filter(r => r[0] === si);
+    const objs = sub.map(r => r[2]).sort((a, b) => a - b);
+    const uniqs = sub.map(r => r[3]).sort((a, b) => a - b);
+    const meanObj = (objs.reduce((a, b) => a + b, 0) / objs.length).toFixed(1);
+    const medObj = objs[Math.floor(objs.length / 2)];
+    const medUniq = uniqs[Math.floor(uniqs.length / 2)];
+    const alerts = sub.filter(row => row[6]).length;
+    const accepted = sub.filter(row => row[9]).length;
+    const direct = sub.filter(r => r[7] === 1).length;
+
+    html += `<tr>
+      <td><span class="src-cell"><span class="dot" style="background:${SRC_META[srcName].color}"></span>${srcName}</span></td>
+      <td class="num"><strong>${fmt(sub.length)}</strong></td>
+      <td class="num">${pct(sub.length, total)}</td>
+      <td class="num">${medObj} / ${meanObj}</td>
+      <td class="num">${objs[0]}–${objs[objs.length - 1]}</td>
+      <td class="num">${medUniq}</td>
+      <td class="num">${fmt(direct)} · ${pct(direct, sub.length)}</td>
+      <td class="num">${fmt(alerts)}</td>
+      <td class="num" style="color:var(--ok);font-weight:600;">${fmt(accepted)} · ${pct(accepted, sub.length)}</td>
+    </tr>`;
+  });
+
+  const allObjs = DATA.rows.map(r => r[2]).sort((a, b) => a - b);
+  const allUniq = DATA.rows.map(r => r[3]).sort((a, b) => a - b);
+  const allMean = (allObjs.reduce((a, b) => a + b, 0) / allObjs.length).toFixed(1);
+  const allAlerts = DATA.rows.filter(row => row[6]).length;
+  const allAccepted = DATA.rows.filter(row => row[9]).length;
+  const allDirect = DATA.rows.filter(r => r[7] === 1).length;
+  html += `<tr style="background:var(--surface-soft);font-weight:700;">
+    <td>${L.totalRow}</td>
+    <td class="num">${fmt(total)}</td>
+    <td class="num">100.0%</td>
+    <td class="num">${allObjs[Math.floor(total / 2)]} / ${allMean}</td>
+    <td class="num">${allObjs[0]}–${allObjs[total - 1]}</td>
+    <td class="num">${allUniq[Math.floor(total / 2)]}</td>
+    <td class="num">${fmt(allDirect)} · ${pct(allDirect, total)}</td>
+    <td class="num">${fmt(allAlerts)}</td>
+    <td class="num" style="color:var(--ok);">${fmt(allAccepted)} · ${pct(allAccepted, total)}</td>
+  </tr>`;
+
+  tbody.innerHTML = html;
+}
+
+function renderDistControls() {
+  const L = t();
+  const wrap = document.getElementById('dist-source-pills');
+  const items = ['ALL', 'spatiallm', 'SSR-3DFRONT', 'handcrafted', 'Imaginarium'];
+  wrap.innerHTML = items.map(s => {
+    const label = s === 'ALL' ? L.allSources : s;
+    const dot = s === 'ALL' ? '' : `<span class="dot" style="background:${SRC_META[s].color}"></span>`;
+    return `<button class="pill ${s === distSource ? 'active' : ''}" data-src="${s}">${dot}${label}</button>`;
+  }).join('');
+
+  document.getElementById('cat-legend').innerHTML = ['spatiallm', 'SSR-3DFRONT', 'handcrafted', 'Imaginarium']
+    .map(s => `<span><span class="dot" style="background:${SRC_META[s].color}"></span>${s}</span>`).join('');
+}
+
+function renderDistributions() {
+  const L = t();
+  const siFilter = distSource === 'ALL' ? -1 : DATA.sources.indexOf(distSource);
+  const sub = siFilter === -1 ? DATA.rows : DATA.rows.filter(r => r[0] === siFilter);
+  const n = sub.length;
+  const srcLabel = distSource === 'ALL' ? L.allSources : distSource;
+
+  document.getElementById('cat-chart-sub').textContent = L.catSub(srcLabel, n);
+  document.getElementById('hist-chart-sub').textContent = L.histSub(srcLabel);
+
+  const catCounts = DATA.categories.map((c, ci) => {
+    const bySrc = [0, 0, 0, 0];
+    let tot = 0;
+    for (let i = 0; i < sub.length; i++) {
+      if (sub[i][1] === ci) {
+        bySrc[sub[i][0]]++;
+        tot++;
+      }
+    }
+    return { name: c, tot, bySrc };
+  }).filter(x => x.tot > 0).sort((a, b) => b.tot - a.tot);
+
+  const maxCat = catCounts[0]?.tot || 1;
+  const srcOrder = [2, 0, 3, 1];
+  document.getElementById('category-bars').innerHTML = catCounts.map(c => {
+    const segs = srcOrder.map(si => {
+      const w = (c.bySrc[si] / maxCat * 100);
+      if (w <= 0) return '';
+      const sname = DATA.sources[si];
+      return `<div class="bar-seg" style="width:${w.toFixed(2)}%;background:${SRC_META[sname].color}" title="${sname}: ${fmt(c.bySrc[si])}"></div>`;
+    }).join('');
+    const cname = L.cats[c.name] || c.name;
+    return `<div class="bar-row">
+      <div class="bar-label" title="${cname}">${cname}</div>
+      <div class="bar-track">${segs}</div>
+      <div class="bar-val num"><strong>${fmt(c.tot)}</strong> (${pct(c.tot, n)})</div>
+    </div>`;
+  }).join('');
+
+  const binData = BINS.map(b => {
+    const bySrc = [0, 0, 0, 0];
+    let tot = 0;
+    for (let i = 0; i < sub.length; i++) {
+      const k = sub[i][2];
+      if (k >= b.min && k <= b.max) {
+        bySrc[sub[i][0]]++;
+        tot++;
+      }
+    }
+    return { label: b.label, tot, bySrc };
+  });
+  const maxBin = Math.max(...binData.map(b => b.tot), 1);
+
+  const W = 540, H = 250, padL = 44, padR = 14, padT = 24, padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const barStep = plotW / binData.length;
+  const barW = Math.min(40, barStep * 0.68);
+
+  let gridLines = '';
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + plotH - (plotH * g / 4);
+    const val = Math.round(maxBin * g / 4);
+    gridLines += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#ece7de" stroke-width="1"/>`;
+    gridLines += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#8c857d">${val >= 1000 ? (val / 1000).toFixed(1) + 'k' : val}</text>`;
+  }
+
+  let barsSvg = '';
+  binData.forEach((b, i) => {
+    const x = padL + i * barStep + (barStep - barW) / 2;
+    let yCursor = padT + plotH;
+    srcOrder.forEach(si => {
+      const v = b.bySrc[si];
+      if (!v) return;
+      const bh = (v / maxBin) * plotH;
+      yCursor -= bh;
+      const col = SRC_META[DATA.sources[si]].color;
+      barsSvg += `<rect x="${x.toFixed(1)}" y="${yCursor.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="1.5"><title>${b.label} · ${DATA.sources[si]}: ${fmt(v)}</title></rect>`;
+    });
+    const labelY = Math.max(13, yCursor - 5);
+    barsSvg += `<text x="${(x + barW / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#44403c">${b.tot >= 1000 ? (b.tot / 1000).toFixed(1) + 'k' : b.tot}</text>`;
+    barsSvg += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#57534e">${b.label}</text>`;
+  });
+
+  document.getElementById('obj-hist-wrap').innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:270px;display:block;">${gridLines}${barsSvg}</svg>`;
+
+  const sortedObjs = sub.map(r => r[2]).sort((a, b) => a - b);
+  const p = q => sortedObjs[Math.min(sortedObjs.length - 1, Math.floor(sortedObjs.length * q))];
+  const avg = (sortedObjs.reduce((a, b) => a + b, 0) / sortedObjs.length).toFixed(1);
+  document.getElementById('obj-percentiles').innerHTML =
+    L.percentiles(p(0.25), p(0.5), avg, p(0.75), p(0.9), sortedObjs[sortedObjs.length - 1]);
+}
+
+function renderHQControlLabels() {
+  const L = t();
+  document.getElementById('preset-grid').innerHTML = Object.entries(L.presets).map(([key, title]) =>
+    `<button type="button" class="preset-btn" data-preset="${key}">${title}</button>`).join('');
+  document.getElementById('phys-mode-row').innerHTML = Object.entries(L.labels).map(([key, title]) =>
+    `<button type="button" class="radio-chip" data-mode="${key}">${title}</button>`).join('');
+  updateSliderValueLabels();
+}
+
+function updateSliderValueLabels() {
+  const L = t();
+  document.getElementById('hq-ctrl-sub').textContent = L.criteria(hqState);
+  for (const btn of document.querySelectorAll('.preset-btn, .radio-chip')) {
+    const selected = btn.dataset.mode
+      ? btn.dataset.mode === hqState.phys
+      : Object.entries(PRESETS[btn.dataset.preset]).every(([key, value]) => hqState[key] === value);
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  }
+  document.getElementById('val-obj').textContent = `≥ ${hqState.minObj} ${L.unitObj}`;
+  document.getElementById('val-uniq').textContent = `≥ ${hqState.minUniq} ${L.unitType}`;
+  document.getElementById('val-small').textContent = `≥ ${hqState.minSmall} ${L.unitObj}`;
+  document.getElementById('val-area').textContent = `≥ ${hqState.minArea} m²`;
+}
+
+function initStaticListeners() {
+  // Source checkboxes
+  const wrap = document.getElementById('hq-source-checks');
+  const order = ['spatiallm', 'SSR-3DFRONT', 'handcrafted', 'Imaginarium'];
+  wrap.innerHTML = order.map(s => {
+    const si = DATA.sources.indexOf(s);
+    return `<label class="check-pill">
+      <input type="checkbox" value="${si}" checked />
+      <span class="dot" style="background:${SRC_META[s].color}"></span>${s}
+    </label>`;
+  }).join('');
+
+  wrap.addEventListener('change', () => {
+    hqState.sources = new Set([...wrap.querySelectorAll('input:checked')].map(i => +i.value));
+    renderHQ();
+  });
+
+  document.getElementById('dist-source-pills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    distSource = btn.dataset.src;
+    renderDistControls();
+    renderDistributions();
+  });
+
+  document.getElementById('gallery-source-pills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    gallerySource = btn.dataset.src;
+    renderGalleryControls();
+    renderGallery();
+  });
+
+  document.getElementById('phys-mode-row').addEventListener('click', e => {
+    const chip = e.target.closest('.radio-chip');
+    if (!chip) return;
+    hqState.phys = chip.dataset.mode;
+    updateSliderValueLabels();
+    renderHQ();
+  });
+
+  document.getElementById('preset-grid').addEventListener('click', e => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    const p = PRESETS[btn.dataset.preset];
+    Object.assign(hqState, p);
+    document.getElementById('sl-obj').value = p.minObj;
+    document.getElementById('sl-uniq').value = p.minUniq;
+    document.getElementById('sl-small').value = p.minSmall;
+    document.getElementById('sl-area').value = p.minArea;
+    updateSliderValueLabels();
+    renderHQ();
+  });
+
+  const bindSlider = (id, key) => {
+    document.getElementById(id).addEventListener('input', e => {
+      hqState[key] = +e.target.value;
+      updateSliderValueLabels();
+      renderHQ();
+    });
+  };
+  bindSlider('sl-obj', 'minObj');
+  bindSlider('sl-uniq', 'minUniq');
+  bindSlider('sl-small', 'minSmall');
+  bindSlider('sl-area', 'minArea');
+
+  const modal = document.getElementById('modal');
+  const close = () => modal.classList.remove('open');
+  document.getElementById('modal-close').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+
+function renderHQ() {
+  const L = t();
+  const rows = DATA.rows;
+  const total = rows.length;
+
+  const matches = rows.filter(row =>
+    hqState.sources.has(row[0]) &&
+    (hqState.phys === 'combined' ? row[9] === 1 : row[7] === 1) &&
+    row[2] >= hqState.minObj && row[3] >= hqState.minUniq &&
+    row[4] >= hqState.minSmall && row[5] >= hqState.minArea
+  );
+
+  document.getElementById('hq-count').textContent = fmt(matches.length);
+  document.getElementById('hq-pct').textContent = L.hqPct(pct(matches.length, total));
+
+  const avgObj = matches.length ? (matches.reduce((a, r) => a + r[2], 0) / matches.length).toFixed(1) : '0';
+  const avgUniq = matches.length ? (matches.reduce((a, r) => a + r[3], 0) / matches.length).toFixed(1) : '0';
+  const avgArea = matches.length ? (matches.reduce((a, r) => a + r[5], 0) / matches.length).toFixed(1) : '0';
+  document.getElementById('hq-summary-badges').innerHTML = L.hqBadges(avgObj, avgUniq, avgArea);
+
+  const srcCounts = ['spatiallm', 'handcrafted', 'Imaginarium', 'SSR-3DFRONT'].map(name => {
+    const si = DATA.sources.indexOf(name);
+    const cnt = matches.filter(r => r[0] === si).length;
+    const srcTot = rows.filter(r => r[0] === si).length;
+    return { name, cnt, srcTot };
+  });
+  const maxS = Math.max(...srcCounts.map(x => x.cnt), 1);
+  document.getElementById('hq-by-source').innerHTML = srcCounts.map(x => `
+    <div class="bar-row">
+      <div class="bar-label"><span class="dot" style="background:${SRC_META[x.name].color};margin-right:6px;"></span>${x.name}</div>
+      <div class="bar-track"><div class="bar-seg" style="width:${(x.cnt / maxS * 100).toFixed(2)}%;background:${SRC_META[x.name].color}"></div></div>
+      <div class="bar-val num"><strong>${fmt(x.cnt)}</strong> / ${fmt(x.srcTot)}</div>
+    </div>
+  `).join('');
+
+  const catMap = {};
+  matches.forEach(r => { catMap[r[1]] = (catMap[r[1]] || 0) + 1; });
+  const topCats = Object.entries(catMap)
+    .map(([ci, cnt]) => ({ name: DATA.categories[+ci], cnt }))
+    .sort((a, b) => b.cnt - a.cnt)
+    .slice(0, 6);
+  const maxC = topCats[0]?.cnt || 1;
+  document.getElementById('hq-by-cat').innerHTML = topCats.length ? topCats.map(c => `
+    <div class="bar-row">
+      <div class="bar-label">${L.cats[c.name] || c.name}</div>
+      <div class="bar-track"><div class="bar-seg" style="width:${(c.cnt / maxC * 100).toFixed(2)}%;background:#1d6f72;"></div></div>
+      <div class="bar-val num"><strong>${fmt(c.cnt)}</strong> (${pct(c.cnt, matches.length)})</div>
+    </div>
+  `).join('') : `<div style="font-size:13px;color:var(--ink-subtle);">${L.emptyMatch}</div>`;
+}
+
+function renderGalleryControls() {
+  const L = t();
+  const wrap = document.getElementById('gallery-source-pills');
+  const items = ['ALL', 'Imaginarium', 'handcrafted', 'spatiallm', 'SSR-3DFRONT'];
+  wrap.innerHTML = items.map(s => {
+    const label = s === 'ALL' ? L.galAll : `${s} (4)`;
+    const dot = s === 'ALL' ? '' : `<span class="dot" style="background:${SRC_META[s].color}"></span>`;
+    return `<button class="pill ${s === gallerySource ? 'active' : ''}" data-src="${s}">${dot}${label}</button>`;
+  }).join('');
+}
+
+function renderGallery() {
+  const L = t();
+  const items = gallerySource === 'ALL'
+    ? DATA.gallery
+    : DATA.gallery.filter(g => g.src === gallerySource);
+
+  document.getElementById('gallery-grid').innerHTML = items.map(g => {
+    const col = SRC_META[g.src].color;
+    const statusCls = g.v2_direct ? 'status-ok' : 'status-rev';
+    const statusTxt = g.v2_direct ? L.badgeDirect : L.badgeNoIssue;
+    return `<article class="scene-card" data-slug="${g.slug}">
+      <div class="scene-thumb">
+        <img src="${g.img}" alt="${g.src} ${g.scene_id}" loading="lazy" />
+        <span class="src-badge" style="background:${col}">${g.src}</span>
+        <span class="status-badge ${statusCls}">${statusTxt}</span>
+      </div>
+      <div class="scene-body">
+        <div class="scene-title">
+          <span class="scene-cat">${L.cats[g.category] || g.category}</span>
+          <span class="scene-area num">${g.area} m²</span>
+        </div>
+        <div class="scene-id" title="${g.scene_id}">${g.scene_id}</div>
+        <div class="scene-stats">
+          <span class="chip">${L.chipObj(g.n_obj)}</span>
+          <span class="chip">${L.chipUniq(g.n_unique_jid)}</span>
+          <span class="chip">${L.chipSmall(g.n_small)}</span>
+          ${g.n_within > 0 ? `<span class="chip">${L.chipWithin(g.n_within)}</span>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  document.getElementById('gallery-grid').querySelectorAll('.scene-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const item = DATA.gallery.find(g => g.slug === card.dataset.slug);
+      if (item) openModal(item);
+    });
+  });
+}
+
+function openModal(g) {
+  const L = t();
+  currentModalItem = g;
+  document.getElementById('modal-img').src = g.img;
+  document.getElementById('modal-title').textContent = `${g.src} · ${L.cats[g.category] || g.category}`;
+  document.getElementById('modal-id').textContent = L.modalId(g.scene_id, g.scene_type_raw);
+  document.getElementById('modal-status').innerHTML = g.v2_direct
+    ? `<span class="status-badge status-ok" style="position:static;font-size:12px;padding:4px 10px;">${L.modalDirect}</span>`
+    : `<span class="status-badge status-rev" style="position:static;font-size:12px;padding:4px 10px;">${L.modalNoIssue}</span>`;
+  document.getElementById('modal-stats').innerHTML = L.modalStats(g);
+  document.getElementById('modal-items').innerHTML = (g.top_items || [])
+    .map(item => `<span class="modal-item-tag">${item}</span>`).join('');
+  document.getElementById('modal').classList.add('open');
+}
+
+init();
+</script>
+</body>
+</html>
