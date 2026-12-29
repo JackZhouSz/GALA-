@@ -28,6 +28,7 @@
 **[论文 (DOI)](https://doi.org/10.1145/3829340.3842289)** |
 **[HF 模型 (Model)](https://huggingface.co/ChuchengXiang/GALA-0.7B)** |
 **[HF 数据集 (Dataset)](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset)** |
+**[场景浏览与统计](https://xccelephant.github.io/GALA/?lang=zh)** |
 **[X 帖文](https://x.com/ChuchengXiang/status/2127842439142789268)** |
 **[English](README.md)** |
 **简体中文**
