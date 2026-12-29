@@ -10,7 +10,7 @@ Imaginarium,bedroom_02,needs_repair_and_evidence,30,0,1,0,11,1,0,0,1,0,0,needs_e
 Imaginarium,bedroom_03,needs_evidence,20,0,0,1,7,0,0,0,0,0,0,needs_evidence,20,0,0,1,4,0,0,0,0,0,0
 Imaginarium,bedroom_04,needs_repair_and_evidence,34,0,1,0,9,1,0,3,0,0,0,needs_evidence,34,0,0,1,7,0,0,0,0,0,0
 Imaginarium,bedroom_05,needs_repair_and_evidence,23,0,1,0,11,1,0,1,0,0,0,needs_evidence,23,0,0,1,5,0,0,0,0,0,0
-Imaginarium,bedroom_06,needs_repair_and_evidence,33,0,1,0,7,1,0,2,2,0,1,needs_evidence,33,0,0,1,3,0,0,0,0,0,0
+Imaginarium,bedroom_06,needs_repair_and_evidence,33,0,1,0,7,1,0,2,2,0,1,needs_evidence,33,0,0,1,2,0,0,0,0,0,0
 Imaginarium,bedroom_07,needs_repair_and_evidence,36,0,1,0,25,1,0,5,1,0,2,needs_evidence,36,0,0,1,3,0,0,0,0,0,0
 Imaginarium,bedroom_08,needs_repair_and_evidence,42,0,1,0,21,1,0,1,0,0,1,needs_evidence,42,0,0,1,6,0,0,0,0,0,0
 Imaginarium,bedroom_09,needs_repair_and_evidence,32,0,1,0,20,1,0,4,3,0,1,needs_evidence,32,0,0,1,6,0,0,0,0,0,0
@@ -63,7 +63,7 @@ Imaginarium,casino_02,needs_repair_and_evidence,107,0,1,0,210,1,0,9,32,0,20,need
 Imaginarium,casino_03,needs_repair_and_evidence,64,0,1,0,132,1,0,6,16,0,21,needs_evidence,64,0,0,1,60,0,0,0,0,0,0
 Imaginarium,children_room_01,needs_evidence,29,0,0,1,4,0,0,0,0,0,0,needs_evidence,29,0,0,1,3,0,0,0,0,0,0
 Imaginarium,children_room_02,needs_evidence,17,0,0,1,3,0,0,0,0,0,0,needs_evidence,17,0,0,1,4,0,0,0,0,0,0
-Imaginarium,children_room_03,needs_repair_and_evidence,32,0,1,0,9,1,0,2,0,0,2,needs_repair_and_evidence,32,0,1,0,3,1,0,1,0,0,0
+Imaginarium,children_room_03,needs_repair_and_evidence,32,0,1,0,9,1,0,2,0,0,2,needs_evidence,32,0,0,1,3,0,0,0,0,0,0
 Imaginarium,children_room_04,needs_repair_and_evidence,26,0,1,0,13,1,0,0,1,0,0,needs_evidence,26,0,0,1,7,0,0,0,0,0,0
 Imaginarium,computer_room_01,needs_repair_and_evidence,46,0,1,0,8,1,0,2,3,0,0,needs_evidence,46,0,0,1,4,0,0,0,0,0,0
 Imaginarium,computer_room_02,needs_repair_and_evidence,26,0,1,0,14,1,0,4,2,0,0,needs_evidence,26,0,0,1,6,0,0,0,0,0,0
@@ -84,7 +84,7 @@ Imaginarium,diningroom_08,needs_repair_and_evidence,50,0,1,0,12,1,0,2,2,0,0,need
 Imaginarium,diningroom_09,needs_repair_and_evidence,39,0,1,0,11,1,0,3,2,0,0,needs_evidence,39,0,0,1,6,0,0,0,0,0,0
 Imaginarium,diningroom_10,needs_repair_and_evidence,45,0,1,0,13,1,0,3,0,0,0,needs_evidence,45,0,0,1,12,0,0,0,0,0,0
 Imaginarium,diningroom_11,needs_repair_and_evidence,34,0,1,0,4,1,0,0,1,0,0,needs_evidence,34,0,0,1,5,0,0,0,0,0,0
-Imaginarium,diningroom_12,needs_repair_and_evidence,52,0,1,0,26,1,0,0,4,0,0,needs_repair_and_evidence,52,0,1,0,18,1,0,0,1,0,0
+Imaginarium,diningroom_12,needs_repair_and_evidence,52,0,1,0,26,1,0,0,4,0,0,needs_evidence,52,0,0,1,18,0,0,0,0,0,0
 Imaginarium,diningroom_13,needs_repair_and_evidence,51,0,1,0,46,1,0,1,0,0,0,needs_evidence,51,0,0,1,38,0,0,0,0,0,0
 Imaginarium,diningroom_14,needs_repair_and_evidence,18,0,1,0,7,1,0,1,0,0,0,needs_evidence,18,0,0,1,8,0,0,0,0,0,0
 Imaginarium,diningroom_15,needs_repair_and_evidence,47,0,1,0,41,1,0,0,1,0,0,needs_evidence,47,0,0,1,4,0,0,0,0,0,0
@@ -11845,7 +11845,7 @@ spatiallm,scene_002740_00,needs_repair_and_evidence,24,0,1,0,4,1,0,0,1,0,0,needs
 spatiallm,scene_002740_03,pass,8,1,0,0,0,0,0,0,0,0,0,pass,8,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_002741_00,needs_repair_and_evidence,17,0,1,0,5,1,0,0,1,0,0,needs_evidence,17,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_002741_04,needs_repair_and_evidence,36,0,1,0,11,1,0,2,1,0,0,needs_evidence,36,0,0,1,9,0,0,0,0,0,0
-spatiallm,scene_002742_05,needs_evidence,17,0,0,1,6,0,0,0,0,0,0,needs_evidence,17,0,0,1,5,0,0,0,0,0,0
+spatiallm,scene_002742_05,needs_evidence,17,0,0,1,6,0,0,0,0,0,0,needs_evidence,17,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_002743_01,needs_repair_and_evidence,16,0,1,0,7,1,0,1,3,0,0,needs_evidence,16,0,0,1,2,0,0,0,0,0,0
 spatiallm,scene_002744_00,needs_repair_and_evidence,20,0,1,0,5,1,0,2,2,0,0,needs_evidence,20,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_002744_01,needs_repair_and_evidence,19,0,1,0,4,1,0,1,0,0,0,needs_evidence,19,0,0,1,4,0,0,0,0,0,0
@@ -12024,7 +12024,7 @@ spatiallm,scene_002905_01,needs_repair_and_evidence,22,0,1,0,1,1,0,1,0,0,0,needs
 spatiallm,scene_002907_05,needs_repair,10,0,1,0,0,1,0,1,0,0,0,pass,10,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_002910_00,needs_repair_and_evidence,14,0,1,0,6,1,0,1,0,0,0,needs_evidence,14,0,0,1,1,0,0,0,0,0,0
 spatiallm,scene_002913_00,needs_evidence,9,0,0,1,2,0,0,0,0,0,0,needs_evidence,9,0,0,1,2,0,0,0,0,0,0
-spatiallm,scene_002915_00,needs_evidence,24,0,0,1,10,0,0,0,0,0,0,needs_evidence,24,0,0,1,12,0,0,0,0,0,0
+spatiallm,scene_002915_00,needs_evidence,24,0,0,1,10,0,0,0,0,0,0,needs_evidence,24,0,0,1,11,0,0,0,0,0,0
 spatiallm,scene_002915_01,needs_repair_and_evidence,9,0,1,0,4,1,0,1,0,0,0,needs_evidence,9,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_002915_04,needs_repair_and_evidence,15,0,1,0,1,1,0,1,1,0,0,needs_evidence,15,0,0,1,1,0,0,0,0,0,0
 spatiallm,scene_002918_00,needs_repair_and_evidence,33,0,1,0,4,1,0,1,2,0,0,needs_evidence,33,0,0,1,3,0,0,0,0,0,0
@@ -12303,7 +12303,7 @@ spatiallm,scene_003231_04,needs_repair_and_evidence,18,0,1,0,6,1,0,2,1,0,0,needs
 spatiallm,scene_003232_03,needs_evidence,28,0,0,1,5,0,0,0,0,0,0,needs_evidence,28,0,0,1,3,0,0,0,0,0,0
 spatiallm,scene_003232_04,needs_repair,10,0,1,0,0,1,0,1,1,0,0,pass,10,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_003233_01,needs_repair,15,0,1,0,0,1,0,0,1,0,0,pass,15,1,0,0,0,0,0,0,0,0,0
-spatiallm,scene_003234_00,needs_repair_and_evidence,57,0,1,0,21,1,0,2,2,0,0,needs_evidence,57,0,0,1,21,0,0,0,0,0,0
+spatiallm,scene_003234_00,needs_repair_and_evidence,57,0,1,0,21,1,0,2,2,0,0,needs_evidence,57,0,0,1,22,0,0,0,0,0,0
 spatiallm,scene_003235_00,needs_repair_and_evidence,18,0,1,0,2,1,0,1,0,0,0,needs_evidence,18,0,0,1,2,0,0,0,0,0,0
 spatiallm,scene_003237_01,needs_repair_and_evidence,31,0,1,0,8,1,0,4,0,0,0,needs_evidence,31,0,0,1,7,0,0,0,0,0,0
 spatiallm,scene_003239_00,needs_repair_and_evidence,23,0,1,0,7,1,0,1,5,0,0,pass,23,1,0,0,0,0,0,0,0,0,0
@@ -13199,7 +13199,7 @@ spatiallm,scene_004175_03,needs_repair,10,0,1,0,0,1,0,4,0,0,0,needs_evidence,10,
 spatiallm,scene_004177_00,needs_evidence,31,0,0,1,6,0,0,0,0,0,0,needs_evidence,31,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_004177_01,needs_repair_and_evidence,9,0,1,0,4,1,0,0,1,0,0,needs_evidence,9,0,0,1,2,0,0,0,0,0,0
 spatiallm,scene_004177_02,needs_repair_and_evidence,5,0,1,0,1,1,0,1,0,0,0,needs_evidence,5,0,0,1,1,0,0,0,0,0,0
-spatiallm,scene_004178_00,needs_evidence,23,0,0,1,12,0,0,0,0,0,0,needs_evidence,23,0,0,1,8,0,0,0,0,0,0
+spatiallm,scene_004178_00,needs_evidence,23,0,0,1,12,0,0,0,0,0,0,needs_evidence,23,0,0,1,9,0,0,0,0,0,0
 spatiallm,scene_004178_01,needs_repair_and_evidence,15,0,1,0,2,1,0,1,1,0,0,needs_evidence,15,0,0,1,2,0,0,0,0,0,0
 spatiallm,scene_004180_00,needs_repair_and_evidence,22,0,1,0,3,1,0,2,3,0,0,pass,22,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_004181_03,needs_evidence,12,0,0,1,2,0,0,0,0,0,0,needs_evidence,12,0,0,1,2,0,0,0,0,0,0
@@ -15968,7 +15968,7 @@ spatiallm,scene_007061_01,needs_evidence,9,0,0,1,1,0,0,0,0,0,0,needs_evidence,9,
 spatiallm,scene_007061_02,needs_repair_and_evidence,9,0,1,0,1,1,0,1,0,0,0,needs_evidence,9,0,0,1,1,0,0,0,0,0,0
 spatiallm,scene_007063_00,needs_repair_and_evidence,21,0,1,0,5,1,0,1,2,0,0,needs_evidence,21,0,0,1,3,0,0,0,0,0,0
 spatiallm,scene_007063_01,needs_repair,7,0,1,0,0,1,0,3,0,0,0,pass,7,1,0,0,0,0,0,0,0,0,0
-spatiallm,scene_007064_00,needs_repair_and_evidence,46,0,1,0,18,1,0,2,1,0,0,needs_evidence,46,0,0,1,17,0,0,0,0,0,0
+spatiallm,scene_007064_00,needs_repair_and_evidence,46,0,1,0,18,1,0,2,1,0,0,needs_evidence,46,0,0,1,18,0,0,0,0,0,0
 spatiallm,scene_007068_00,needs_repair_and_evidence,14,0,1,0,4,1,0,2,0,0,0,needs_evidence,14,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_007068_02,pass,4,1,0,0,0,0,0,0,0,0,0,pass,4,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_007068_03,needs_repair_and_evidence,15,0,1,0,1,1,0,1,0,0,0,needs_evidence,15,0,0,1,1,0,0,0,0,0,0
@@ -16085,7 +16085,7 @@ spatiallm,scene_007170_03,needs_evidence,8,0,0,1,3,0,0,0,0,0,0,needs_evidence,8,
 spatiallm,scene_007171_00,needs_evidence,17,0,0,1,2,0,0,0,0,0,0,needs_evidence,17,0,0,1,2,0,0,0,0,0,0
 spatiallm,scene_007172_01,needs_repair,5,0,1,0,0,1,0,2,0,0,0,needs_evidence,5,0,0,1,1,0,0,0,0,0,0
 spatiallm,scene_007173_00,needs_repair_and_evidence,16,0,1,0,1,1,0,1,0,0,0,needs_evidence,16,0,0,1,1,0,0,0,0,0,0
-spatiallm,scene_007174_01,needs_repair_and_evidence,39,0,1,0,10,1,0,1,3,0,0,needs_repair_and_evidence,39,0,1,0,7,1,0,1,0,0,0
+spatiallm,scene_007174_01,needs_repair_and_evidence,39,0,1,0,10,1,0,1,3,0,0,needs_repair_and_evidence,39,0,1,0,6,1,0,1,0,0,0
 spatiallm,scene_007175_03,needs_repair,12,0,1,0,0,1,0,1,0,0,0,pass,12,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_007176_00,needs_repair_and_evidence,11,0,1,0,1,1,0,2,0,0,0,pass,11,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_007177_00,needs_repair_and_evidence,41,0,1,0,5,1,0,1,0,0,0,needs_evidence,41,0,0,1,3,0,0,0,0,0,0
@@ -16247,7 +16247,7 @@ spatiallm,scene_007317_02,needs_repair,15,0,1,0,0,1,0,1,0,0,0,pass,15,1,0,0,0,0,
 spatiallm,scene_007317_03,needs_repair_and_evidence,38,0,1,0,6,1,0,1,0,0,0,needs_evidence,38,0,0,1,3,0,0,0,0,0,0
 spatiallm,scene_007319_02,needs_evidence,28,0,0,1,3,0,0,0,0,0,0,needs_evidence,28,0,0,1,1,0,0,0,0,0,0
 spatiallm,scene_007319_03,needs_repair_and_evidence,14,0,1,0,2,1,0,3,0,0,0,needs_evidence,14,0,0,1,2,0,0,0,0,0,0
-spatiallm,scene_007323_00,needs_repair_and_evidence,53,0,1,0,8,1,0,1,0,0,0,needs_evidence,53,0,0,1,7,0,0,0,0,0,0
+spatiallm,scene_007323_00,needs_repair_and_evidence,53,0,1,0,8,1,0,1,0,0,0,needs_evidence,53,0,0,1,6,0,0,0,0,0,0
 spatiallm,scene_007323_04,needs_repair,11,0,1,0,0,1,0,2,0,0,0,needs_evidence,11,0,0,1,1,0,0,0,0,0,0
 spatiallm,scene_007323_06,needs_evidence,12,0,0,1,4,0,0,0,0,0,0,needs_evidence,12,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_007324_00,needs_evidence,15,0,0,1,4,0,0,0,0,0,0,needs_evidence,15,0,0,1,4,0,0,0,0,0,0
@@ -18491,7 +18491,7 @@ spatiallm,scene_009895_01,needs_repair_and_evidence,25,0,1,0,6,1,0,1,1,0,0,needs
 spatiallm,scene_009895_05,pass,4,1,0,0,0,0,0,0,0,0,0,pass,4,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_009898_01,needs_repair_and_evidence,17,0,1,0,3,1,0,0,1,0,0,needs_evidence,17,0,0,1,2,0,0,0,0,0,0
 spatiallm,scene_009898_05,needs_evidence,6,0,0,1,1,0,0,0,0,0,0,needs_evidence,6,0,0,1,1,0,0,0,0,0,0
-spatiallm,scene_009899_03,needs_repair_and_evidence,41,0,1,0,9,1,0,3,0,0,0,needs_evidence,41,0,0,1,7,0,0,0,0,0,0
+spatiallm,scene_009899_03,needs_repair_and_evidence,41,0,1,0,9,1,0,3,0,0,0,needs_evidence,41,0,0,1,6,0,0,0,0,0,0
 spatiallm,scene_009899_04,pass,14,1,0,0,0,0,0,0,0,0,0,pass,14,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_009900_01,needs_evidence,8,0,0,1,3,0,0,0,0,0,0,needs_evidence,8,0,0,1,5,0,0,0,0,0,0
 spatiallm,scene_009901_01,needs_evidence,20,0,0,1,5,0,0,0,0,0,0,needs_evidence,20,0,0,1,4,0,0,0,0,0,0
@@ -19287,7 +19287,7 @@ spatiallm,scene_010701_04,needs_evidence,8,0,0,1,1,0,0,0,0,0,0,needs_evidence,8,
 spatiallm,scene_010702_00,needs_evidence,6,0,0,1,1,0,0,0,0,0,0,needs_evidence,6,0,0,1,1,0,0,0,0,0,0
 spatiallm,scene_010702_01,needs_evidence,12,0,0,1,1,0,0,0,0,0,0,pass,12,1,0,0,0,0,0,0,0,0,0
 spatiallm,scene_010710_00,needs_repair_and_evidence,21,0,1,0,4,1,0,2,0,0,0,needs_evidence,21,0,0,1,3,0,0,0,0,0,0
-spatiallm,scene_010711_03,needs_repair_and_evidence,23,0,1,0,13,1,0,0,1,0,0,needs_evidence,23,0,0,1,11,0,0,0,0,0,0
+spatiallm,scene_010711_03,needs_repair_and_evidence,23,0,1,0,13,1,0,0,1,0,0,needs_evidence,23,0,0,1,9,0,0,0,0,0,0
 spatiallm,scene_010712_00,needs_repair_and_evidence,18,0,1,0,3,1,0,2,0,0,0,needs_repair_and_evidence,18,0,1,0,3,1,0,1,0,0,0
 spatiallm,scene_010712_02,needs_evidence,23,0,0,1,5,0,0,0,0,0,0,needs_evidence,23,0,0,1,4,0,0,0,0,0,0
 spatiallm,scene_010713_00,needs_repair_and_evidence,24,0,1,0,12,1,0,5,1,0,0,needs_evidence,24,0,0,1,11,0,0,0,0,0,0

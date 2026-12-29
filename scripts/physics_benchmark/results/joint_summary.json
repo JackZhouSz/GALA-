@@ -1,0 +1,11 @@
+{
+  "scenes": 20791,
+  "geometry_pass": 7969,
+  "review_pass": 12822,
+  "failed": 0,
+  "accepted": 20791,
+  "review_items": {
+    "rechecked": 340,
+    "retained": 40309
+  }
+}

@@ -113,7 +113,7 @@ def summarize(src, dest, work=None):
     stats = collections.Counter()
     issues = collections.Counter()
     reasons = collections.Counter()
-    timings = []
+    indexed_pairs = 0
     transitions = collections.Counter()
     fingerprint = None
     jobs = None
@@ -158,7 +158,7 @@ def summarize(src, dest, work=None):
                     )
                     issues[(v, label)] += 1
         transitions[(row["v1_status"], row["v2_status"])] += 1
-        timings.append((record["start"], record["end"], record["index"]))
+        indexed_pairs += int(record["index"])
         rows.append(row)
     need(dict(stats) == EXPECTED and len(rows) == 20791, ("incomplete batch", len(rows), stats))
     rows.sort(key=lambda row: (row["dataset"], row["scene_id"]))
@@ -184,10 +184,7 @@ def summarize(src, dest, work=None):
             v: {s: n for (t, s), n in sorted(issues.items()) if t == v} for v in VERSIONS
         },
         transitions=[dict(v1=x, v2=y, n=n) for (x, y), n in sorted(transitions.items())],
-        timing=dict(
-            elapsed_s=round(max(t[1] for t in timings) - min(t[0] for t in timings), 2),
-            indexed_pairs=sum(t[2] for t in timings),
-        ),
+        indexed_pairs=indexed_pairs,
     )
     (dest / "summary.json").write_text(json.dumps(full, indent=2, ensure_ascii=False) + "\n")
     save_csv(dest / "scenes.csv", rows)

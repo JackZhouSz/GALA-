@@ -57,6 +57,7 @@ https://github.com/user-attachments/assets/8dd7568a-dfce-4542-a063-01cf7fb72bb1
 
 ## 🔥 最新动态 (News)
 
+- **[2026-12]** [**3DISH V2.1**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v2.1) 已发布，调整了 20 个场景中的 23 件物体，同步更新空间关系和样本。[查看纯几何检测与联合验收结果](scripts/physics_benchmark/results/README_zh.md)
 - **[2026-12]** [**3DISH V2**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v2) 已发布！新版减少了场景中的穿模、悬空和出界问题，重新生成了空间关系标签，并保留原有数据划分。复现论文可使用 [V1](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v1)。
 - **[2026-12]** 在吉隆坡 **SIGGRAPH Asia 2026** *CAD and Generation* 分会场完成口头报告！
 - **[2026-11]** 全面开源训练/推理代码、[**GALA-0.7B**](https://huggingface.co/ChuchengXiang/GALA-0.7B) 权重以及多源 [**3DISH 数据集**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset)。
@@ -147,9 +148,15 @@ export BLENDER_BIN="$(pwd)/blender-4.5.0-linux-x64/blender"
 
 ## 模型权重与数据集下载
 
-[3DISH 数据集](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) 默认下载 V2。我们对 [20,791 个场景逐一做了网格对比](scripts/physics_benchmark/results/README.md)，检测到穿模、悬空、穿地或出界问题的场景比例从 **60.89% 降至 1.14%**。复现论文时，请在数据集下载命令中加上 `--revision v1`。两版请使用独立的数据目录和点云缓存。
+[3DISH 数据集](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) 默认下载 **V2.1**。复现论文时，请在数据集下载命令中加上 `--revision v1`。各版本请使用独立的数据目录和点云缓存。
 
-[物理评测代码与复现步骤](scripts/physics_benchmark/README.md)已包含 checker 核心。使用 Blender 5.0.1 可重跑网格检查，只用 Python 也能从逐场记录复算指标。
+| V2.1 场景物理验收 | 场景数 | 占比 |
+| :--- | ---: | ---: |
+| 纯几何直过 | 7,969 | 38.33% |
+| 补充几何检查或视觉复核通过 | 12,822 | 61.67% |
+| **联合验收合计通过** | **20,791** | **100%** |
+
+触发几何报警的场景占比从 V1 的 60.89% 降至 V2.1 的 1.13%。[评测结果与验收标准](scripts/physics_benchmark/results/README_zh.md) · [复算代码与步骤](scripts/physics_benchmark/README.md)
 
 | 内容 | Hugging Face 仓库 | 放置路径 | 说明 |
 | :--- | :--- | :--- | :--- |

@@ -1,45 +1,30 @@
-# 3DISH V1 vs. V2 Physical Quality Benchmark
+# 3DISH physical quality
 
-Paired full-scene mesh evaluation over all **20,791** unrotated base scenes across four sources, using Blender 5.0.1 and the same placement checker (`profile="centimeter"`, `acceptance="basic"`, no visual waivers).
+[简体中文](README_zh.md) · [Reproduce the results](../README.md) · [V2.1 dataset](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v2.1)
 
-Scenes with at least one detected physical issue dropped from **60.89% to 1.14%** (**98.13% relative reduction**), while geometry-only auto-passed scenes rose from **16.69% to 38.33%**.
+## Geometry checks
 
-## Detected Physical Issues (Scene-Level)
+The same mesh checker evaluated **20,791 scenes** in each release. The share of scenes with at least one alert fell from **60.89% in V1 to 1.13% in V2.1**. A scene may trigger several alerts.
 
-Each row counts scenes with at least one occurrence of that issue (categories can overlap).
-
-| Issue | V1 | V2 | Change (pp) |
+| Scenes | V1 | [V2](https://github.com/xccElephant/GALA/tree/a6224b1/scripts/physics_benchmark/results) | V2.1 |
 | :--- | ---: | ---: | ---: |
-| Penetration (incl. walls) | 10,512 (50.56%) | 109 (0.52%) | -50.04 |
-| Floating / unsupported | 4,651 (22.37%) | 128 (0.62%) | -21.75 |
-| Below floor | 113 (0.54%) | 0 (0.00%) | -0.54 |
-| Out of bounds (incl. ceiling) | 2,107 (10.13%) | 0 (0.00%) | -10.13 |
-| **Any detected issue** | **12,659 (60.89%)** | **237 (1.14%)** | **-59.75** |
+| Penetration | 10,512 | 109 | 108 |
+| Missing support | 4,651 | 128 | 127 |
+| Below floor | 113 | 0 | 0 |
+| Out of bounds | 2,107 | 0 | 0 |
+| **Any alert** | **12,659 (60.89%)** | **237 (1.14%)** | **235 (1.13%)** |
+| Passed automatically | 3,470 (16.69%) | 7,969 (38.33%) | 7,969 (38.33%) |
 
-In V2, the remaining 237 scenes contain 121 penetration pairs (all involving rug-like assets) and 134 unsupported-object cases ([v2_flags.csv](v2_flags.csv)).
+## Combined acceptance for V2.1
 
-## Whole-Scene Checker Outcomes
+| How scenes passed | Scenes | Share |
+| :--- | ---: | ---: |
+| Geometry alone | 7,969 | 38.33% |
+| Additional mesh checks or visual review | 12,822 | 61.67% |
+| **Total accepted** | **20,791** | **100%** |
 
-Each scene falls into one mutually exclusive category:
+Review covered 12,587 inconclusive scenes and all 235 scenes with alerts. The latter contained 120 rug contacts, 132 objects with support from below and one ceiling fixture. The acceptance rate measures compliance with these placement criteria.
 
-| Outcome | V1 | V2 | Change (pp) |
-| :--- | ---: | ---: | ---: |
-| Auto-passed (geometry only) | 3,470 (16.69%) | 7,969 (38.33%) | +21.64 |
-| Needs visual check | 4,683 (22.52%) | 12,585 (60.53%) | +38.01 |
-| Needs repair | 12,638 (60.79%) | 237 (1.14%) | -59.65 |
+We repositioned [23 objects in 20 scenes](corrections.csv) and reran the checker on each edited scene. Across the release, we rechecked 340 review items and retained 40,309 matching decisions from the earlier review.
 
-*Note:* **Needs visual check** scenes have no repair-level issue, but include geometry that pure geometry checks leave for visual review (e.g., <1 cm shallow contacts, open-surface meshes, or soft items such as rugs and bedding). In V1, 21 scenes with only a floor intrusion are counted under `Below floor` above and `Needs visual check` here; in V2, all 12,585 scenes have none of the four physical issues.
-
-## Breakdown by Source
-
-| Source | Scenes | With Issue (V1) | With Issue (V2) | Auto-Passed (V1) | Auto-Passed (V2) |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| SSR-3DFRONT | 8,620 | 4,717 (54.72%) | 0 (0.00%) | 2,224 (25.80%) | 4,799 (55.67%) |
-| Imaginarium | 137 | 118 (86.13%) | 18 (13.14%) | 0 (0.00%) | 3 (2.19%) |
-| spatiallm | 11,734 | 7,720 (65.79%) | 214 (1.82%) | 1,219 (10.39%) | 3,127 (26.65%) |
-| handcrafted | 300 | 104 (34.67%) | 5 (1.67%) | 27 (9.00%) | 40 (13.33%) |
-
-## Files
-
-- [Reproduction guide](../README.md) · [Pinned input hashes](../revisions.json)
-- [summary.json](summary.json) · [scenes.csv](scenes.csv) · [v2_flags.csv](v2_flags.csv) · [reports.jsonl.gz](reports.jsonl.gz)
+[Geometry results](scenes.csv) · [Alerts](v2_flags.csv) · [Combined results](combined.csv) · [Review records](review.jsonl.gz)
