@@ -57,7 +57,6 @@ https://github.com/user-attachments/assets/8dd7568a-dfce-4542-a063-01cf7fb72bb1
 
 ## 🔥 News
 
-- **[2026-12]** [**3DISH V2.1**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v2.1) updates 23 object positions in 20 scenes and includes refreshed labels and samples. [Geometry checks and combined review](scripts/physics_benchmark/results/README.md)
 - **[2026-12]** Released [**3DISH V2**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v2) with cleaner scene layouts and regenerated spatial labels. The original splits are unchanged, and [V1](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset/tree/v1) remains available for paper reproduction.
 - **[2026-12]** Presented **GALA** at **SIGGRAPH Asia 2026** (Kuala Lumpur) in the *CAD and Generation* session!
 - **[2026-11]** Released full training/inference code, [**GALA-0.7B**](https://huggingface.co/ChuchengXiang/GALA-0.7B) weights, and the multi-source [**3DISH Dataset**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset).
@@ -148,15 +147,15 @@ export BLENDER_BIN="$(pwd)/blender-4.5.0-linux-x64/blender"
 
 ## Checkpoints & Datasets
 
-The default [3DISH download](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) is **V2.1**. For the paper experiments, add `--revision v1` to the dataset download. Use separate data directories and point-cloud caches for each version.
+The default [3DISH download](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset) is **V2**. For the paper experiments, add `--revision v1` to the dataset download. Use separate data directories and point-cloud caches for each version.
 
-| V2.1 placement checks | Scenes | Share |
+| V2 placement checks | Scenes | Share |
 | :--- | ---: | ---: |
 | Passed geometry checks automatically | 7,969 | 38.33% |
 | Passed after additional mesh checks or visual review | 12,822 | 61.67% |
 | **Combined acceptance** | **20,791** | **100%** |
 
-Geometry alerts fell from 60.89% of scenes in V1 to 1.13% in V2.1. [Results and review criteria](scripts/physics_benchmark/results/README.md) · [Reproduction guide](scripts/physics_benchmark/README.md)
+Geometry alerts fell from 60.89% of scenes in V1 to 1.13% in V2. [Results and review criteria](scripts/physics_benchmark/results/README.md) · [Reproduction guide](scripts/physics_benchmark/README.md)
 
 | Resource | Hugging Face Hub | Target Path | Description |
 | :--- | :--- | :--- | :--- |

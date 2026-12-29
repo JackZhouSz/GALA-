@@ -1,8 +1,8 @@
 # 3DISH Full-Scene Mesh Physics Benchmark
 
-Compare the V1 and V2.1 layouts with the [bundled mesh checker](core/placement_recorder/) and reproduce the V2.1 combined acceptance count. [Results](results/README.md) · [中文报告](results/README_zh.md)
+Compare the V1 and V2 layouts with the [bundled mesh checker](core/placement_recorder/) and reproduce the V2 combined acceptance count. [Results](results/README.md) · [中文报告](results/README_zh.md)
 
-The `v2` fields and command-line argument refer to the second input, now pinned to V2.1 in [revisions.json](revisions.json). For the original V2 comparison, use [the previous benchmark](https://github.com/xccElephant/GALA/tree/a6224b1/scripts/physics_benchmark).
+[Input revisions and checksums](revisions.json)
 
 ## 1. Recompute Published Metrics (Python 3.10+, stdlib only)
 
@@ -31,21 +31,21 @@ BLENDER=blender  # or path to Blender 5.0.1
 
 ## 3. Rerun Full Benchmark from Public Archives
 
-Download the V1 and V2.1 scene archives and Imaginarium assets from Hugging Face, and obtain the [3D-FUTURE meshes](https://tianchi.aliyun.com/specials/promotion/alibaba-3d-scene-dataset) under their upstream license.
+Download the V1 and V2 scene archives and Imaginarium assets from Hugging Face, and obtain the [3D-FUTURE meshes](https://tianchi.aliyun.com/specials/promotion/alibaba-3d-scene-dataset) under their upstream license.
 
 ```bash
 B=scripts/physics_benchmark
 BLENDER=blender
 ASSETS="$PWD/data/assets"
 
-for tag in v1 v2.1; do
+for tag in v1 v2; do
   hf download ChuchengXiang/GALA-Dataset --repo-type dataset --revision "$tag" \
     --include 'scenes/*_scenes.tar.gz' --local-dir "data/$tag"
 done
 hf download ChuchengXiang/GALA-Dataset assets/imaginarium_assets.tar.gz \
-  --repo-type dataset --revision v2.1 --local-dir data/v2.1
+  --repo-type dataset --revision v2 --local-dir data/v2
 mkdir -p "$ASSETS/Imaginarium"
-tar -xzf data/v2.1/assets/imaginarium_assets.tar.gz -C "$ASSETS/Imaginarium"
+tar -xzf data/v2/assets/imaginarium_assets.tar.gz -C "$ASSETS/Imaginarium"
 ```
 
 Expected asset paths:
@@ -58,7 +58,7 @@ $ASSETS/3D-FRONT/3D-FUTURE-model/<jid>/raw_model.obj
 **Smoke test** (one scene pair per source, verified against the published archive):
 
 ```bash
-python "$B/compare.py" --v1 data/v1 --v2 data/v2.1 --assets "$ASSETS" \
+python "$B/compare.py" --v1 data/v1 --v2 data/v2 --assets "$ASSETS" \
   --blender "$BLENDER" --work work --smoke
 ```
 
@@ -68,7 +68,7 @@ python "$B/compare.py" --v1 data/v1 --v2 data/v2.1 --assets "$ASSETS" \
 c++ -O3 -std=c++14 -fPIC -shared "$B/bounds.cc" -o "$B/bounds.so"
 "$BLENDER" -b --factory-startup --disable-autoexec -t 1 \
   --python-exit-code 1 -P "$B/test_index.py"
-python "$B/compare.py" --v1 data/v1 --v2 data/v2.1 --assets "$ASSETS" \
+python "$B/compare.py" --v1 data/v1 --v2 data/v2 --assets "$ASSETS" \
   --blender "$BLENDER" --work work --workers 2 --dense-workers 1
 diff "$B/results/scenes.csv" work/results/scenes.csv
 ```

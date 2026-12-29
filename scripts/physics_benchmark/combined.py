@@ -1,4 +1,4 @@
-"""Recompute combined V2.1 acceptance from mesh reports and recorded reviews."""
+"""Recompute combined V2 acceptance from mesh reports and recorded reviews."""
 
 import argparse
 import collections
